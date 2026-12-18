@@ -79,21 +79,17 @@ function Desk() {
   const sy = useSpring(my, { stiffness: 40, damping: 20 });
   useEffect(() => {
     const m = (e: PointerEvent) => {
-      mx.set((e.clientX / innerWidth - 0.5) * 30);
-      my.set((e.clientY / innerHeight - 0.5) * 30);
+      mx.set((e.clientX / innerWidth - 0.5) * 160);
+      my.set((e.clientY / innerHeight - 0.5) * 120);
     };
-    addEventListener("pointermove", m);
+    addEventListener("pointermove", m, { passive: true });
     return () => removeEventListener("pointermove", m);
   }, [mx, my]);
-  const scale = useTransform(p, [0, 1], [1.08, 1.25]);
-  const rot = useTransform(p, [0, 1], [0, 4]);
-  const lamp = useTransform([sx, sy] as MotionValue[], ([x, y]: number[]) => `radial-gradient(ellipse 55% 50% at ${32 + x}% ${22 + y}%, rgba(255,220,170,.42), rgba(255,185,115,.12) 50%, transparent 72%)`);
+  const scale = useTransform(p, [0, 1], [1.04, 1.12]);
   return (
     <div className="di-desk" aria-hidden>
-      <div className="di-shake">
-        <motion.div className="di-wood" style={{ scale, rotate: rot, x: sx, y: sy }} />
-      </div>
-      <motion.div className="di-lamp" style={{ background: lamp }} />
+      <motion.div className="di-wood" style={{ scale }} />
+      <motion.div className="di-lamp" style={{ x: sx, y: sy }} />
       <div className="di-vignette" />
     </div>
   );
@@ -112,17 +108,6 @@ function Obj({ z, className, children }: { z: number; className: string; childre
 
 function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip: boolean }) {
   const { scrollY } = useScroll();
-  const rx = useSpring(0, { stiffness: 60, damping: 18 });
-  const ry = useSpring(0, { stiffness: 60, damping: 18 });
-  useEffect(() => {
-    const m = (e: PointerEvent) => {
-      ry.set((e.clientX / innerWidth - 0.5) * 7);
-      rx.set(-(e.clientY / innerHeight - 0.5) * 6);
-    };
-    addEventListener("pointermove", m);
-    return () => removeEventListener("pointermove", m);
-  }, [rx, ry]);
-  const sheen = useTransform([rx, ry] as MotionValue[], ([x, y]: number[]) => `linear-gradient(${120 + y * 6}deg, rgba(255,255,255,${0.1 + x * 0.01}), transparent 45%)`);
   return (
     <section className="di-hero" id="inicio">
       <motion.div
@@ -147,8 +132,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
         </div>
 
         <div className="di-hero-stage">
-          <motion.article className="di-hero-card paper" style={{ rotateX: rx, rotateY: ry }}>
-            <motion.i className="di-sheen" style={{ background: sheen }} />
+          <article className="di-hero-card paper">
             <button className="di-hero-photo" onClick={() => open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence })} aria-label="Ver foto">
               <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
               <span className="di-hero-caption">
@@ -161,7 +145,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
               <p className="di-role">{hero.role}</p>
               <Contact />
             </div>
-          </motion.article>
+          </article>
         </div>
       </motion.div>
       <p className="di-scroll di-hand">baja despacio ↓</p>
@@ -264,9 +248,10 @@ function Arrow({ flip = false }: { flip?: boolean }) {
 }
 
 function SaraEp({ i, t, id, open }: { i: number; t: string; id: string; open: (o: Open) => void }) {
+  const v = useRef<HTMLVideoElement>(null);
   return (
-    <motion.button className="di-ep" style={{ rotate: (i - 2) * 2 }} whileHover={{ y: -10, rotate: 0, scale: 1.08, zIndex: 9 }} onClick={() => open({ kind: "frame", src: drive(id), t, sub: "Sara se pregunta", ratio: "v" })}>
-      <video src={`${M}/v/s/sara${i + 1}.mp4`} poster={`${M}/v/sara${i + 1}.jpg`} muted loop autoPlay playsInline />
+    <motion.button className="di-ep" onHoverStart={() => v.current?.play().catch(() => {})} onHoverEnd={() => v.current?.pause()} style={{ rotate: (i - 2) * 2 }} whileHover={{ y: -10, rotate: 0, scale: 1.08, zIndex: 9 }} onClick={() => open({ kind: "frame", src: drive(id), t, sub: "Sara se pregunta", ratio: "v" })}>
+      <video ref={v} src={`${M}/v/s/sara${i + 1}.mp4`} poster={`${M}/v/sara${i + 1}.jpg`} muted loop playsInline preload="none" />
       <b>{String(i + 1).padStart(2, "0")}</b>
       <span>{t}</span>
     </motion.button>
@@ -290,13 +275,13 @@ function SkillsPage() {
           <div className="di-skill-top">
             <b>{x.n}</b>
             <div className="di-bar-track">
-              <motion.div className="di-bar-fill" animate={{ width: i === on ? `${x.v}%` : "4%" }} transition={{ duration: i === on ? 0.8 : 0.35, ease }} />
+              <motion.div className="di-bar-fill" initial={{ width: 0 }} whileInView={{ width: `${x.v}%` }} viewport={{ once: true }} transition={{ duration: 0.9, delay: i * 0.08, ease }} />
             </div>
-            <span className="di-lvl">{i === on ? x.v : ""}</span>
+            <span className="di-lvl">{x.v}</span>
           </div>
         </div>
       ))}
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false}>
         <motion.ul key={s.n} className="di-tools-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           {s.tools.map((t, k) => (
             <motion.li key={t} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 * k, type: "spring", stiffness: 300, damping: 20 }}>
@@ -448,30 +433,6 @@ function Book({ open }: { open: (o: Open) => void }) {
   };
 
   // las páginas se asientan solas: imanes de scroll en cada hoja
-  // si dejas de bajar a mitad de una hoja, la hoja termina de pasar sola
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    const f = () => {
-      clearTimeout(t);
-      t = setTimeout(() => {
-        const el = ref.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const span = el.offsetHeight - innerHeight;
-        if (r.top > 0 || r.bottom < innerHeight) return;
-        const v = (-r.top / span) * (n - 1);
-        const i = Math.round(v);
-        if (Math.abs(v - i) < 0.02) return;
-        scrollTo({ top: el.offsetTop + (i / (n - 1)) * span + 1, behavior: "smooth" });
-      }, 160);
-    };
-    addEventListener("scroll", f, { passive: true });
-    return () => {
-      clearTimeout(t);
-      removeEventListener("scroll", f);
-    };
-  }, [n]);
-
   // los pines de la portada abren su hoja
   useEffect(() => {
     const h = (e: MouseEvent) => {

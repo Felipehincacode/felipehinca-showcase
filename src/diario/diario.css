@@ -49,10 +49,10 @@
 .di-desk { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .di-desk .di-shake { position: absolute; inset: 0; }
 .di-wood { position: absolute; inset: -12%; background: url("/media/tex/wood.jpg") center / cover no-repeat, #1a120b; filter: brightness(0.62) saturate(0.9); }
-.di-lamp { position: absolute; inset: 0; mix-blend-mode: screen; }
+.di-lamp { position: absolute; left: -20%; top: -30%; width: 110%; height: 110%; background: radial-gradient(ellipse 45% 45% at 40% 40%, rgba(255,220,170,.36), rgba(255,185,115,.1) 50%, transparent 70%); pointer-events: none; }
 .di-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 80% at 45% 40%, transparent 50%, rgba(0, 0, 0, 0.45)); }
 
-.di-shake { animation: di-shake 7.5s ease-in-out infinite; }
+.di-shake { }
 @keyframes di-shake {
   0%, 100% { transform: translate(0, 0) rotate(0); }
   21% { transform: translate(-1.6px, 1.1px) rotate(-0.1deg); }
@@ -110,16 +110,16 @@
 .ob-note span { font-size: 2.4vw; line-height: 1.1; color: #3a3226; text-align: center; }
 
 .di-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.di-pin { position: absolute; width: 150px; padding: 8px 8px 30px; background: var(--tex), #f6f0e4; pointer-events: auto; cursor: pointer; filter: drop-shadow(calc(var(--z) * 3px) calc(var(--z) * 5px) calc(var(--z) * 4px + 3px) rgba(0, 0, 0, 0.7)); }
+.di-pin { position: absolute; width: 150px; padding: 8px 8px 30px; background: var(--tex), #f6f0e4; pointer-events: auto; cursor: pointer; box-shadow: calc(var(--z) * 3px) calc(var(--z) * 5px) calc(var(--z) * 5px + 4px) rgba(0, 0, 0, 0.6); }
 .di-pin img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: saturate(0.9) contrast(1.05); }
 .di-pin span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 400 20px Caveat; color: var(--ink); }
 .di-thumbtack { position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e7fff6, var(--acc) 45%, #2d5e54); box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.55); z-index: 2; }
 
-.di-hero-stage { position: relative; z-index: 3; perspective: 1400px; animation: di-shake 7.5s ease-in-out infinite; }
+.di-hero-stage { position: relative; z-index: 3; }
 .di-hero-card { width: min(1040px, 90vw); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 52px; align-items: center; padding: 40px 54px 40px 40px; transform-style: preserve-3d; }
 .di-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; }
-.di-hero-photo { position: relative; border: 0; padding: 12px 12px 0; background: var(--tex), #fbf7ee; cursor: zoom-in; box-shadow: 0 22px 36px -16px rgba(0, 0, 0, 0.55); transform: rotate(-3deg) translateZ(30px); transition: transform 0.3s; text-align: left; }
-.di-hero-photo:hover { transform: rotate(-1deg) translateZ(40px) scale(1.01); }
+.di-hero-photo { position: relative; border: 0; padding: 12px 12px 0; background: var(--tex), #fbf7ee; cursor: zoom-in; box-shadow: 0 22px 36px -16px rgba(0, 0, 0, 0.55); transform: rotate(-3deg); transition: transform 0.3s; text-align: left; }
+.di-hero-photo:hover { transform: rotate(-1deg) scale(1.01); }
 .di-hero-photo img { width: 100%; aspect-ratio: 4/4.4; object-fit: cover; object-position: 50% 20%; }
 .di-hero-caption { display: flex; flex-direction: column; padding: 8px 6px 14px; }
 .di-hero-caption .di-write:first-child { font-size: 22px; color: var(--mute); line-height: 1; }
@@ -189,7 +189,7 @@
 .di-face-l { left: 0; border-radius: 4px 0 0 4px; box-shadow: inset -34px 0 40px -26px rgba(70, 45, 20, 0.45), inset 0 0 30px rgba(140, 105, 60, 0.15); }
 .di-face-r { left: 50%; border-radius: 0 4px 4px 0; box-shadow: inset 34px 0 40px -26px rgba(70, 45, 20, 0.45), inset 0 0 30px rgba(140, 105, 60, 0.15); }
 .di-base { z-index: 2; }
-.di-sheet { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: left center; transform-style: preserve-3d; will-change: transform; }
+.di-sheet { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: left center; transform-style: preserve-3d; }
 .di-sheet .di-face { left: 0; width: 100%; }
 .di-back { transform: rotateY(180deg); }
 .di-curl { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(40, 25, 10, 0.55), transparent 35%, rgba(255, 245, 225, 0.25) 75%, rgba(40, 25, 10, 0.25)); }
@@ -198,7 +198,7 @@
 .di-folio { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font: 300 13px var(--serif); color: var(--mute); }
 
 /* texto impreso en la hoja: se multiplica con la fibra, como tinta */
-.di-pagetext { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; mix-blend-mode: multiply; }
+.di-pagetext { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .di-running { position: absolute; top: -14px; left: 0; font: 400 10px Inter; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mute); }
 .di-pagetext h2 { font: 300 clamp(38px, 4.2vw, 62px)/1 var(--serif); letter-spacing: -0.035em; color: #1d1915; text-shadow: 0 0 1px rgba(29, 25, 21, 0.35); }
 .di-lead { font: 300 clamp(18px, 1.6vw, 23px)/1.38 var(--serif); color: #241f19; text-shadow: 0 0 0.6px rgba(36, 31, 25, 0.3); }
@@ -285,7 +285,8 @@
 .di-h2.on-dark { color: var(--cream); margin: 0 !important; }
 .di-tools-head p { font: 300 19px/1.45 var(--serif); max-width: 56ch; opacity: 0.85; }
 /* pantalla de computador */
-.di-pc { width: min(1120px, 100%); display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.7)); }
+.di-pc { width: min(1120px, 100%); display: flex; flex-direction: column; align-items: center; }
+.di-screen { box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.8); }
 .di-screen { width: 100%; border-radius: 18px 18px 0 0; padding: 14px; background: linear-gradient(#1b1c1f, #121315); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
 .di-menubar { display: flex; gap: 16px; align-items: center; padding: 5px 14px; font: 500 12px Inter; color: #e9e6e0; background: rgba(30, 30, 34, 0.75); border-radius: 8px 8px 0 0; }
 .di-menubar i { margin-left: auto; font-style: normal; opacity: 0.6; }
