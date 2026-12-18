@@ -14,38 +14,37 @@ export const links = [
 
 export const hero = {
   name: "Felipe Hincapié",
-  role: "Comunicador audiovisual · Medellín",
+  role: "Foto, video y sistemas · Medellín",
   essence: "Cuento historias que conectan, y construyo los sistemas que las hacen posibles.",
 };
 
 // tablero de pines: temas, no años. Cada pin abre algo.
-export type Pin = { t: string; img: string; go: string; rot: number; x: string; y: string };
+export type Pin = { t: string; img: string; go: string; rot: number; x: string; y: string; z: number };
 export const pins: Pin[] = [
-  { t: "Retrato", img: "ig/t/20.jpg", go: "#mirada", rot: -6, x: "4%", y: "14%" },
-  { t: "Conciertos", img: "ig/t/08.jpg", go: "#mirada", rot: 5, x: "2%", y: "52%" },
-  { t: "Calle", img: "ig/t/03.jpg", go: "#mirada", rot: -3, x: "83%", y: "12%" },
-  { t: "Producto", img: "p/prod_IMG_7092.jpg", go: "#envivo", rot: 7, x: "86%", y: "52%" },
-  { t: "Cine", img: "p/yt_Bo7TQVL3V2E.jpg", go: "#audiovisual", rot: -4, x: "70%", y: "74%" },
-  { t: "Clínicas", img: "v/hidrafacial.jpg", go: "#fullface", rot: 4, x: "8%", y: "82%" },
+  { t: "Retrato", img: "ig/t/20.jpg", go: "#mirada", rot: -6, x: "4%", y: "14%", z: 60 },
+  { t: "Conciertos", img: "ig/t/08.jpg", go: "#mirada", rot: 5, x: "2%", y: "52%", z: 20 },
+  { t: "Calle", img: "ig/t/03.jpg", go: "#mirada", rot: -3, x: "83%", y: "12%", z: 40 },
+  { t: "Producto", img: "p/prod_IMG_7092.jpg", go: "#envivo", rot: 7, x: "86%", y: "52%", z: 80 },
+  { t: "Cine", img: "p/yt_Bo7TQVL3V2E.jpg", go: "#audiovisual", rot: -4, x: "70%", y: "74%", z: 30 },
+  { t: "Clínicas", img: "v/hidrafacial.jpg", go: "#fullface", rot: 4, x: "8%", y: "82%", z: 50 },
 ];
 
 export type Skill = { n: string; v: number; tools: string[] };
 export const skills: Skill[] = [
-  { n: "Video y edición", v: 95, tools: ["DaVinci Resolve", "CapCut para flujos rápidos", "Edito en celular y en computador", "HyperFrames", "Remotion: video con código", "Flujos de trabajo"] },
-  { n: "Fotografía", v: 92, tools: ["Lightroom", "Photoshop", "Flashes manuales", "Esquemas de iluminación", "Foto en vivo", "Producto y retrato"] },
-  { n: "IA", v: 90, tools: ["Claude Code", "Modelos de frontera", "MCPs", "Skills", "Higgsfield", "HyperFrames"] },
-  { n: "Estrategia y marketing", v: 82, tools: ["Embudos de venta", "Parrillas de contenido", "Reportes con datos", "Ganchos y retención"] },
-  { n: "Desarrollo", v: 72, tools: ["React", "Python", "Swift", "Bases de datos", "Arquitectura de software"] },
-  { n: "Experiencia de usuario", v: 78, tools: ["Producto digital", "Prototipos", "Interfaces simples"] },
-  { n: "Diseño", v: 80, tools: ["Photoshop", "Canva", "Portadas", "Carruseles"] },
-  { n: "Inglés", v: 70, tools: ["Lectura técnica", "Conversación"] },
+  { n: "Video y edición", v: 95, tools: ["DaVinci Resolve", "CapCut para flujos rápidos", "Edito en celular y en computador", "Remotion y HyperFrames: video con código", "Motion y microanimaciones"] },
+  { n: "Fotografía", v: 92, tools: ["Lightroom", "Photoshop", "Flashes manuales", "Esquemas de iluminación", "Eventos, retrato y producto"] },
+  { n: "Estrategia", v: 88, tools: ["Storytelling", "Comunicación transmedia", "Comunicación interactiva", "Contenido que conecta y embudos", "Parrillas y reportes con datos"] },
+  { n: "IA", v: 90, tools: ["Claude Code", "Modelos de frontera", "MCPs y skills", "Higgsfield", "Automatizo mis flujos"] },
+  { n: "Desarrollo y experiencia de usuario", v: 76, tools: ["Entiendo el ecosistema digital", "Herramientas a la medida", "Prototipos y páginas como esta", "Pienso en quien lo usa"] },
+  { n: "Diseño", v: 80, tools: ["Dirección de arte", "Photoshop", "Canva", "Portadas y carruseles"] },
+  { n: "Inglés", v: 85, tools: ["Converso tranquilo del tema que sea", "Temas especializados de mi campo", "Lectura técnica"] },
 ];
 
 export const exp = [
   ["2017", "Universidad de Medellín", "Empiezo Comunicación Audiovisual y Lenguajes."],
   ["2018", "Foto y video freelance", "Producto, retrato, eventos. Filmmaker del Círculo de Medellín."],
   ["2020", "Cine", "Dirección de fotografía en cortos y video musical. La Chaza, en los Premios Huella."],
-  ["2023", "Fotografía de eventos", "Al graduarme: 15 años, bodas, graduaciones. Aprendo a cazar momentos."],
+  ["2023", "Fotografía", "Eventos, bodas y producto: pruebo muchos tipos de foto y aprendo a cazar momentos."],
   ["2025", "Riwi", "Bootcamp de desarrollo de software."],
   ["2025", "Fullface", "Testimoniales, videos educativos y piezas diarias para 2 marcas."],
   ["2026", "Sara · AMARE · Celis", "Series, campañas y sistemas de contenido."],
@@ -55,16 +54,14 @@ export const exp = [
 // ---------- capítulos del diario ----------
 export type Chapter = { id: string; tab: string; kicker: string; t: string; body: string[] };
 export const chapters: Chapter[] = [
-  { id: "mirada", tab: "La mirada", kicker: "Desde pequeño", t: "La mirada", body: ["Desde pequeño me encantó la fotografía.", "Desde entonces no hago sino sumergirme más en este mundo. Esta es mi mirada, de la primera foto que subí a la última."] },
-  { id: "audiovisual", tab: "Audiovisual", kicker: "2017 – 2023", t: "Lo audiovisual", body: ["En la universidad la foto se volvió movimiento: cortos, video musical, dirección de fotografía.", "Aprendí que la emoción se construye en el set y se decide en el corte."] },
-  { id: "envivo", tab: "En vivo", kicker: "2023", t: "Narrar en vivo", body: ["Descubrí que lo que más me gusta es narrar la fotografía en vivo.", "Eventos, bodas, grados: eso me dio instinto para cazar momentos y buscar ángulos."] },
-  { id: "codigo", tab: "Código", kicker: "2025", t: "El código", body: ["Otra parte de mí siempre quiso explorar el desarrollo.", "En 2025 decidí aprender en serio, y descubrí que puedo hacer herramientas que mejoran mis propios flujos de trabajo."] },
-  { id: "fullface", tab: "Fullface", kicker: "2025", t: "La pieza que faltaba", body: ["En Fullface entendí que no basta con entregar el video: hay que pensar la estrategia, el embudo y cómo conecta cada pieza.", "Aprendí a grabar con celular, a hacer formatos rápidos y reels de muchos géneros. Eso me permitió invertir en luces y entender las narrativas que hoy uso."] },
-  { id: "sara", tab: "Sara", kicker: "2026 · serie", t: "Sara se pregunta", body: ["Una serie de 5 capítulos: una historia de amor contada desde la clínica.", "Dirección, guion y edición con un estilo neo-web, medio cyberpunk."] },
-  { id: "amare", tab: "AMARE", kicker: "2026 · marca", t: "AMARE Clinic", body: ["De 0 a 429 mil reproducciones en 6 meses.", "El humor y la identificación abrieron la puerta: 87 % del alcance llegó de gente nueva."] },
-  { id: "celis", tab: "Celis", kicker: "2026 · marca", t: "Dra. Mariana Celis", body: ["Piel ConSentido: leer la piel y cuidarla con delicadeza.", "Reels semanales con guion, voz propia y una paleta que se reconoce."] },
-  { id: "sistemas", tab: "Sistemas", kicker: "Hoy", t: "Mis sistemas", body: ["Lo que no se ve: herramientas que construí con Claude para que una sola persona sostenga varias marcas."] },
-  { id: "hablemos", tab: "Hablemos", kicker: "Lo que sigue", t: "Pienso fuera de la caja", body: ["Es mi principal fortaleza.", "Cuéntame de tu proyecto y te propongo cómo pasar del formato a un producto 360."] },
+  { id: "mirada", tab: "La mirada", kicker: "Desde pequeño", t: "La mirada", body: ["Aprendí a mirar donde los demás no ven.", "Desde entonces no hago sino sumergirme más en este mundo: me gusta cazar momentos y usar mi sensibilidad a mi favor."] },
+  { id: "audiovisual", tab: "Audiovisual", kicker: "2017 – 2022", t: "Lo audiovisual", body: ["En la universidad la foto se volvió movimiento: cortos, videos musicales, dirección de fotografía.", "Aprendí el poder de trabajar en equipo, de darle estructura a las ideas y de lo mucho que se puede hacer con una buena historia."] },
+  { id: "envivo", tab: "Foto", kicker: "2023", t: "Foto en vivo", body: ["Esas habilidades me abrieron paso en la fotografía.", "Hice eventos, bodas y fotografía de producto: experimenté muchos tipos de foto, y en vivo aprendí a cazar el momento."] },
+  { id: "codigo", tab: "Código", kicker: "2025", t: "Otra pasión", body: ["En 2025 me permití explorar otra pasión: el código.", "Complementó lo que sabía hacer, me hizo ver mis proyectos de una forma más lógica y entender cómo automatizar y construir flujos de trabajo."] },
+  { id: "fullface", tab: "Fullface", kicker: "2025", t: "La pieza que faltaba", body: ["En Fullface entendí que no basta con entregar el video: hay que pensar la estrategia, el embudo y cómo conecta cada pieza.", "Aprendí a grabar con celular, formatos rápidos y reels de muchos géneros. Eso me permitió invertir en luces y entender las narrativas que hoy uso."] },
+  { id: "sara", tab: "Sara", kicker: "2026 · AMWC", t: "Sara se pregunta", body: ["Una serie que hice para una embajadora de marca en AMWC.", "Quería mostrar ciencia, tecnología y la curiosidad de una doctora que se preocupa por estar a la punta del conocimiento en la medicina estética."] },
+  { id: "amare", tab: "AMARE", kicker: "Hoy · mi principal cliente", t: "AMARE Clinic", body: ["Primero quisimos contar una historia de amor: cómo nace AMARE y cómo su fuerza es la unión de su conocimiento como internista y el de ella como médica estética.", "Ahora estamos individualizando a cada personaje de manera estratégica."] },
+  { id: "celis", tab: "Celis", kicker: "Hoy", t: "Dra. Mariana Celis", body: ["Un gran reto: quiere una imagen muy pulida.", "En redes tan saturadas, ser sobrio y aun así llamar la atención lo abordo desde las microanimaciones y el microfeedback: armonía constante y una voz muy limpia."] },
 ];
 
 export const igCount = 43; // fotos en /media/ig/t/00.jpg (la más nueva) … 42.jpg (la primera)
@@ -81,24 +78,43 @@ export const sara = [
   ["Capítulo 4", "1T5MTbrH2nc2S3XLjI8-GrZFXWAas5tU6"],
   ["Capítulo 5", "1cakWnx7XvqR2DRbSXgWl8s6gsysBcqx5"],
 ] as const;
+export const saraGear = ["Cámara", "2 flashes", "Godox CW 60 W", "Octabox Bowens"];
+
+// piezas nuevas: d = id de Drive (se abre el video completo desde Drive; acá solo hay una vista previa)
+export const more = [
+  { k: "amnacimiento", t: "El nacimiento", g: "Historia", c: "AMARE", p: "Cómo nace AMARE: una historia de amor." },
+  { k: "amcontra", t: "Contra lo que lucha", g: "Manifiesto", c: "AMARE", p: "Lo que AMARE no está dispuesta a aceptar." },
+  { k: "ampersona", t: "La persona que quieres ser", g: "Campaña", c: "AMARE", p: "Una invitación, no una promesa." },
+  { k: "amtestimonio", t: "Testimonio", g: "Testimonio", c: "AMARE", p: "Una paciente, con motion y sonido suave." },
+  { k: "fft5", t: "Estefanía", g: "Testimonio", c: "Fullface", p: "Testimonial grabado y editado para Fullface.", d: "1UOFJZgvD4d_JWATmYwRRQATKfIzwQrIZ" },
+  { k: "fft9", t: "María Alejandra", g: "Testimonio", c: "Fullface", p: "Testimonial grabado y editado para Fullface.", d: "1F4twzddSpTypcw2z56DD_5j99WhcUF79" },
+  { k: "fft3", t: "Heiner", g: "Testimonio", c: "Fullface", p: "Testimonial grabado y editado para Fullface.", d: "1jUMFZbSSj0i41amlfaUEzqsfd5phEKgV" },
+];
+export const retitle: Record<string, string> = { r16: "Protector solar", fffeed7: "Por qué aparecen" };
+
+export const fullfaceReels = ["ffojeras", "fft5", "ff1", "fft9", "ff9", "fft3", "fffeed7"];
 
 export const brands = {
   amare: {
     voice: "Humor elegante, identificación y doctores a cámara.",
+    note: "0 → 429 mil reproducciones en 6 meses",
     palette: [["Crema", "#FBF8F4"], ["Nude", "#EDE3D8"], ["Almendra", "#D9C3A9"], ["Dorado", "#9A7D47"], ["Chocolate", "#5D4225"]],
-    reels: ["r11", "switch", "botox", "hidrafacial", "diciembre"],
+    reels: ["amnacimiento", "amcontra", "ampersona", "hidrafacial", "diciembre", "amtestimonio"],
   },
   celis: {
     voice: "Delicadeza, ciencia y cercanía. Luz natural y tonos claros.",
+    note: "sobria, pulida y aun así llamativa",
     palette: [["Crema", "#F3ECE2"], ["Durazno", "#E9BFA3"], ["Arena", "#BEAC9C"], ["Camel", "#AF9B82"], ["Tinta", "#151515"]],
-    reels: ["pielsinfiltros", "testimonio", "manifiesto", "r16", "ciclos"],
+    reels: ["manifiesto", "testimonio", "r16", "r14", "ciclos", "pielsinfiltros"],
   },
 };
 
-export type Sys = { n: string; icon: string; problem: string; tool: string; result: string; img?: string };
+// fichas de mis herramientas: un mini readme de cada una
+export type Sys = { n: string; tag: string; why: string; steps: string[]; made: string; imgs: string[] };
 export const systems: Sys[] = [
-  { n: "pipe", icon: "cut", problem: "Horas buscando la mejor toma entre muchas grabaciones.", tool: "Transcribe en el computador, Claude elige las frases y arma el corte para DaVinci o Final Cut. Subtítulos animados en cinco estilos.", result: "Del material crudo al primer corte en minutos.", img: "estilo-pop.png" },
-  { n: "Gargantua", icon: "orbit", problem: "Varias marcas, piezas y pendientes al mismo tiempo.", tool: "Mi día por franjas, tablero de piezas y un chat donde escribo normal y Claude arma la ficha.", result: "Siempre sé qué toca ahora.", img: "gargantua.jpg" },
-  { n: "Feed Simulator", icon: "grid", problem: "No saber cómo se ve el mes antes de publicarlo.", tool: "Un perfil de Instagram de prueba para ordenar fotos y reels arrastrando.", result: "La cuadrícula se aprueba antes de existir.", img: "feed.jpg" },
-  { n: "Descargador", icon: "down", problem: "Referencias regadas en Pinterest, TikTok y YouTube.", tool: "Copio un enlace y se descarga solo desde la barra del Mac.", result: "Un tablero de referencias sin duplicados." },
+  { n: "pipe", tag: "Del material crudo al primer corte", why: "Grabo mucho. pipe transcribe en mi computador, encuentra la mejor toma de cada frase, quita silencios y muletillas, y arma la línea de tiempo para DaVinci o Final Cut.", steps: ["Transcribe sin internet", "Claude elige las frases", "Corte y subtítulos animados en 5 estilos"], made: "Python · Whisper local · app de Mac · MCP para Claude", imgs: ["estilo-pop.png", "estilo-editorial.png", "estilo-karaoke.png", "estilo-premium.png"] },
+  { n: "Gargantua", tag: "El sistema operativo de mis días", why: "Clientes, marca, personal y admin en un solo tablero ordenado por franjas. Escribo normal en un chat y Claude arma la ficha de cada pieza.", steps: ["Mi día por franjas", "Tablero de piezas por marca", "Parrilla y calendario"], made: "Artifact de Claude · Google Calendar", imgs: ["gargantua.jpg"] },
+  { n: "Feed Simulator", tag: "Ver la cuenta antes de publicarla", why: "Un perfil de Instagram de prueba: arrastro fotos y reels, pruebo portadas, y el cliente aprueba la cuadrícula del mes antes de que exista.", steps: ["Subo las piezas", "Las ordeno arrastrando", "El cliente aprueba"], made: "HTML · Python", imgs: ["feed.jpg"] },
+  { n: "Descargador", tag: "Referencias en un toque", why: "Copio un enlace de Pinterest, TikTok, YouTube, Instagram o Vimeo y aparece una tarjeta en la barra del Mac. Con Auto encendido se baja sola y no repite lo que ya tengo.", steps: ["Copio el enlace", "Aparece la tarjeta", "Queda en mi carpeta de referencias"], made: "App de Mac en SwiftUI · yt-dlp", imgs: [] },
+  { n: "Looper 24", tag: "Porque también hago música", why: "Un looper en tiempo real para grabar capas de sonido y jugar con ellas mientras toco.", steps: ["Grabo una capa", "Encima otra", "Toco sobre el loop"], made: "Python · audio en tiempo real", imgs: ["looper.jpg"] },
 ];
