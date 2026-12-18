@@ -37,25 +37,18 @@
 /* ---------- papel ---------- */
 .paper {
   position: relative;
-  background: var(--tex), var(--fiber), var(--blot), radial-gradient(ellipse at 28% 18%, #f7f2e9, var(--paper) 55%, var(--paper-2));
+  background: var(--blot), url("/media/tex/paper.jpg") 0 0 / 450px, var(--paper);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 30px 60px -18px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(140, 105, 60, 0.12);
 }
 .paper::before {
   content: ""; position: absolute; inset: -3px; z-index: -1; filter: url(#rough);
-  background: var(--tex), var(--blot), var(--paper);
+  background: url("/media/tex/paper.jpg") 0 0 / 450px, var(--paper);
 }
 
 /* ---------- escritorio y cámara ---------- */
 .di-desk { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .di-desk .di-shake { position: absolute; inset: 0; }
-.di-wood {
-  position: absolute; inset: -12%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .11' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .11 1.1 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
-    linear-gradient(100deg, #19120b, #22170d 40%, #140e08 70%, #1c140c);
-  background-size: 100% 100%, cover;
-  background-repeat: no-repeat;
-}
+.di-wood { position: absolute; inset: -12%; background: url("/media/tex/wood.jpg") center / cover no-repeat, #1a120b; filter: brightness(0.62) saturate(0.9); }
 .di-lamp { position: absolute; inset: 0; mix-blend-mode: screen; }
 .di-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 80% at 45% 40%, transparent 50%, rgba(0, 0, 0, 0.45)); }
 
@@ -189,10 +182,10 @@
 .di-stick { position: sticky; top: 0; height: 100vh; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 30px 20px 20px; overflow: hidden; }
 .di-book-cam { display: grid; place-items: center; }
 .di-book { position: relative; width: min(1180px, 86vw); height: min(600px, 70vh); perspective: 2600px; }
-.di-cover { position: absolute; inset: -14px -18px; z-index: 1; border-radius: 8px; background: var(--fiber), var(--tex), linear-gradient(90deg, #2c2420, #3a2f28 48%, #1d1714 50%, #3a2f28 52%, #2c2420); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.04) inset; }
+.di-cover { position: absolute; inset: -14px -18px; z-index: 1; border-radius: 8px; background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 46%, rgba(0,0,0,.5) 50%, transparent 54%, rgba(0,0,0,.25)), url("/media/tex/cloth.jpg") 0 0 / 350px, #2c2420; box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.04) inset; }
 .di-edges { position: absolute; inset: 0; z-index: 1; border-radius: 3px; background: #e2d9c7; box-shadow: 2px 3px 0 #d6ccb8, 4px 5px 0 #cbc0aa, 6px 7px 0 #beb39c, -2px 3px 0 #d6ccb8, -4px 5px 0 #cbc0aa, -6px 7px 0 #beb39c; }
 .di-face { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; padding: 38px 44px 46px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  background: var(--tex), var(--fiber), var(--blot), linear-gradient(var(--paper), var(--paper-2)); }
+  background: var(--blot), url("/media/tex/paper.jpg") 0 0 / 450px, var(--paper); }
 .di-face-l { left: 0; border-radius: 4px 0 0 4px; box-shadow: inset -34px 0 40px -26px rgba(70, 45, 20, 0.45), inset 0 0 30px rgba(140, 105, 60, 0.15); }
 .di-face-r { left: 50%; border-radius: 0 4px 4px 0; box-shadow: inset 34px 0 40px -26px rgba(70, 45, 20, 0.45), inset 0 0 30px rgba(140, 105, 60, 0.15); }
 .di-base { z-index: 2; }
