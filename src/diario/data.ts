@@ -1,62 +1,104 @@
 // Todo el contenido del diario. Cambia textos y piezas aquí, sin tocar el diseño.
-export { reels, ff, tools, films, product, behance, apps } from "../zoom/data";
+import { reels, ff, films, product } from "../zoom/data";
+export { reels, ff, films, product };
+export type { Reel } from "../zoom/data";
 export const M = "/media";
 
-export const cv = {
+export const links = [
+  ["WhatsApp", "https://wa.me/573022441587?text=Hola%20Felipe,%20vi%20tu%20portafolio"],
+  ["Correo", "mailto:felipehinca@gmail.com"],
+  ["Instagram", "https://instagram.com/felipe.hinca"],
+  ["Behance", "https://behance.net/felipehinca"],
+  ["LinkedIn", "https://linkedin.com/in/felipehinca"],
+] as const;
+
+export const hero = {
   name: "Felipe Hincapié",
-  role: "Comunicador audiovisual · Creativo de producto",
-  city: "Medellín, Colombia",
-  line: "Cuento historias que conectan y construyo los sistemas que las hacen posibles.",
-  talents: ["Fotografía", "Video", "Edición", "Desarrollo de software", "Experiencia de usuario", "Estrategia de marketing", "Producto"],
-  exp: [
-    ["2026", "Dra. Mariana Celis", "Estrategia, guion, edición y sistemas de contenido"],
-    ["2026", "AMARE Clinic", "Marca, rodaje, edición y reportes. 0 → 429 mil reproducciones"],
-    ["2026", "Sara se pregunta", "Serie de 5 capítulos: guion, dirección y edición"],
-    ["2025", "Fullface", "Reels de salud estética: testimonios, educativos, pauta"],
-    ["2025", "Riwi", "Bootcamp de desarrollo de software"],
-    ["2018", "Freelance", "Foto y video: producto, eventos, retrato. Círculo de Medellín"],
-    ["2017", "Universidad de Medellín", "Comunicación Audiovisual y Lenguajes"],
-  ],
-  skills: [
-    ["Edición de video", 95],
-    ["Fotografía", 90],
-    ["Claude Code", 90],
-    ["IA y modelos de frontera", 88],
-    ["MCPs y skills", 85],
-    ["Higgsfield", 80],
-    ["HyperFrames", 75],
-    ["Photoshop", 80],
-    ["Canva", 90],
-    ["Software (React, Python, Swift)", 72],
-    ["Inglés", 75],
-  ] as [string, number][],
+  role: "Comunicador audiovisual · Medellín",
+  essence: "Cuento historias que conectan, y construyo los sistemas que las hacen posibles.",
 };
 
-export type Page = { id: string; y: string; tab: string; t: string; s: string; color: "o" | "m" | "k" };
-
-// cada página del diario, en orden
-export const pages: Page[] = [
-  { id: "mirada", y: "2016", tab: "Mirada", t: "La mirada", s: "Antes de cualquier oficio, una ventana y una cámara.", color: "k" },
-  { id: "cine", y: "2017", tab: "Cine", t: "El cine", s: "UdeM. Cortos, video musical, dirección de fotografía.", color: "o" },
-  { id: "foto", y: "2018", tab: "Foto", t: "La foto", s: "Producto, retrato y paisaje para marcas y para mí.", color: "m" },
-  { id: "calle", y: "2021", tab: "Calle", t: "La calle", s: "Medellín como estudio: luz, tráfico, conciertos.", color: "k" },
-  { id: "codigo", y: "2025", tab: "Código", t: "El código", s: "Riwi. Dejé de esperar la herramienta perfecta.", color: "m" },
-  { id: "fullface", y: "2025", tab: "Fullface", t: "Fullface", s: "Salud estética contada en vertical.", color: "o" },
-  { id: "sara", y: "2026", tab: "Sara", t: "Sara se pregunta", s: "Una serie de 5 capítulos con personaje.", color: "m" },
-  { id: "amare", y: "2026", tab: "AMARE", t: "AMARE", s: "De 0 a 429 mil reproducciones en 6 meses.", color: "o" },
-  { id: "celis", y: "2026", tab: "Celis", t: "Dra. Mariana Celis", s: "Reels semanales con voz propia.", color: "m" },
-  { id: "sistema", y: "2026", tab: "Sistema", t: "El sistema", s: "Herramientas propias, hechas con Claude.", color: "k" },
-  { id: "hoy", y: "Hoy", tab: "Hablemos", t: "¿Hacemos algo?", s: "Historias, productos 360 y sistemas.", color: "o" },
+// tablero de pines: temas, no años. Cada pin abre algo.
+export type Pin = { t: string; img: string; go: string; rot: number; x: string; y: string };
+export const pins: Pin[] = [
+  { t: "Retrato", img: "ig/t/20.jpg", go: "#mirada", rot: -6, x: "4%", y: "14%" },
+  { t: "Conciertos", img: "ig/t/08.jpg", go: "#mirada", rot: 5, x: "2%", y: "52%" },
+  { t: "Calle", img: "ig/t/03.jpg", go: "#mirada", rot: -3, x: "83%", y: "12%" },
+  { t: "Producto", img: "p/prod_IMG_7092.jpg", go: "#envivo", rot: 7, x: "86%", y: "52%" },
+  { t: "Cine", img: "p/yt_Bo7TQVL3V2E.jpg", go: "#audiovisual", rot: -4, x: "70%", y: "74%" },
+  { t: "Clínicas", img: "v/hidrafacial.jpg", go: "#fullface", rot: 4, x: "8%", y: "82%" },
 ];
 
-export const ig = [
-  ["ig2016", "2016"],
-  ["ig2019", "2019"],
-  ["ig2021", "2021"],
-  ["ig2024", "2024"],
+export type Skill = { n: string; v: number; tools: string[] };
+export const skills: Skill[] = [
+  { n: "Video y edición", v: 95, tools: ["DaVinci Resolve", "CapCut para flujos rápidos", "Edito en celular y en computador", "HyperFrames", "Remotion: video con código", "Flujos de trabajo"] },
+  { n: "Fotografía", v: 92, tools: ["Lightroom", "Photoshop", "Flashes manuales", "Esquemas de iluminación", "Foto en vivo", "Producto y retrato"] },
+  { n: "IA", v: 90, tools: ["Claude Code", "Modelos de frontera", "MCPs", "Skills", "Higgsfield", "HyperFrames"] },
+  { n: "Estrategia y marketing", v: 82, tools: ["Embudos de venta", "Parrillas de contenido", "Reportes con datos", "Ganchos y retención"] },
+  { n: "Desarrollo", v: 72, tools: ["React", "Python", "Swift", "Bases de datos", "Arquitectura de software"] },
+  { n: "Experiencia de usuario", v: 78, tools: ["Producto digital", "Prototipos", "Interfaces simples"] },
+  { n: "Diseño", v: 80, tools: ["Photoshop", "Canva", "Portadas", "Carruseles"] },
+  { n: "Inglés", v: 70, tools: ["Lectura técnica", "Conversación"] },
 ];
 
-export const canva = [
-  ["Portafolio fotográfico", "https://www.canva.com/design/DAGGqCwK48w/kqqPi10GlQUSLUO0eUyrjw/view?embed"],
-  ["Fotografía de producto", "https://www.canva.com/design/DAGe0KudJKM/V694gyQw_ReAi6oGaAPYXw/view?embed"],
+export const exp = [
+  ["2017", "Universidad de Medellín", "Empiezo Comunicación Audiovisual y Lenguajes."],
+  ["2018", "Foto y video freelance", "Producto, retrato, eventos. Filmmaker del Círculo de Medellín."],
+  ["2020", "Cine", "Dirección de fotografía en cortos y video musical. La Chaza, en los Premios Huella."],
+  ["2023", "Fotografía de eventos", "Al graduarme: 15 años, bodas, graduaciones. Aprendo a cazar momentos."],
+  ["2025", "Riwi", "Bootcamp de desarrollo de software."],
+  ["2025", "Fullface", "Testimoniales, videos educativos y piezas diarias para 2 marcas."],
+  ["2026", "Sara · AMARE · Celis", "Series, campañas y sistemas de contenido."],
+  ["Hoy", "Pipe te cuenta", "Del formato al producto 360."],
+] as const;
+
+// ---------- capítulos del diario ----------
+export type Chapter = { id: string; tab: string; kicker: string; t: string; body: string[] };
+export const chapters: Chapter[] = [
+  { id: "mirada", tab: "La mirada", kicker: "Desde pequeño", t: "La mirada", body: ["Desde pequeño me encantó la fotografía.", "Desde entonces no hago sino sumergirme más en este mundo. Esta es mi mirada, de la primera foto que subí a la última."] },
+  { id: "audiovisual", tab: "Audiovisual", kicker: "2017 – 2023", t: "Lo audiovisual", body: ["En la universidad la foto se volvió movimiento: cortos, video musical, dirección de fotografía.", "Aprendí que la emoción se construye en el set y se decide en el corte."] },
+  { id: "envivo", tab: "En vivo", kicker: "2023", t: "Narrar en vivo", body: ["Descubrí que lo que más me gusta es narrar la fotografía en vivo.", "Eventos, bodas, grados: eso me dio instinto para cazar momentos y buscar ángulos."] },
+  { id: "codigo", tab: "Código", kicker: "2025", t: "El código", body: ["Otra parte de mí siempre quiso explorar el desarrollo.", "En 2025 decidí aprender en serio, y descubrí que puedo hacer herramientas que mejoran mis propios flujos de trabajo."] },
+  { id: "fullface", tab: "Fullface", kicker: "2025", t: "La pieza que faltaba", body: ["En Fullface entendí que no basta con entregar el video: hay que pensar la estrategia, el embudo y cómo conecta cada pieza.", "Aprendí a grabar con celular, a hacer formatos rápidos y reels de muchos géneros. Eso me permitió invertir en luces y entender las narrativas que hoy uso."] },
+  { id: "sara", tab: "Sara", kicker: "2026 · serie", t: "Sara se pregunta", body: ["Una serie de 5 capítulos: una historia de amor contada desde la clínica.", "Dirección, guion y edición con un estilo neo-web, medio cyberpunk."] },
+  { id: "amare", tab: "AMARE", kicker: "2026 · marca", t: "AMARE Clinic", body: ["De 0 a 429 mil reproducciones en 6 meses.", "El humor y la identificación abrieron la puerta: 87 % del alcance llegó de gente nueva."] },
+  { id: "celis", tab: "Celis", kicker: "2026 · marca", t: "Dra. Mariana Celis", body: ["Piel ConSentido: leer la piel y cuidarla con delicadeza.", "Reels semanales con guion, voz propia y una paleta que se reconoce."] },
+  { id: "sistemas", tab: "Sistemas", kicker: "Hoy", t: "Mis sistemas", body: ["Lo que no se ve: herramientas que construí con Claude para que una sola persona sostenga varias marcas."] },
+  { id: "hablemos", tab: "Hablemos", kicker: "Lo que sigue", t: "Pienso fuera de la caja", body: ["Es mi principal fortaleza.", "Cuéntame de tu proyecto y te propongo cómo pasar del formato a un producto 360."] },
+];
+
+export const igCount = 43; // fotos en /media/ig/t/00.jpg (la más nueva) … 42.jpg (la primera)
+
+export const portfolios = [
+  { t: "Eventos y retrato", img: "ig/t/12.jpg", url: "https://www.canva.com/design/DAGGqCwK48w/kqqPi10GlQUSLUO0eUyrjw/view?embed" },
+  { t: "Fotografía de producto", img: "p/prod_IMG_7064.jpg", url: "https://www.canva.com/design/DAGe0KudJKM/V694gyQw_ReAi6oGaAPYXw/view?embed" },
+];
+
+export const sara = [
+  ["Capítulo 1", "1-QsPky2Lfr06oHbU0KMWfRdN3nxjzg7q"],
+  ["Capítulo 2", "1RgtIAt8Z6zGY1JmAjwZlNURaEiseghdu"],
+  ["Capítulo 3", "15-WnlJiUtgQq3DsPPR2IMAluzI5bKaXL"],
+  ["Capítulo 4", "1T5MTbrH2nc2S3XLjI8-GrZFXWAas5tU6"],
+  ["Capítulo 5", "1cakWnx7XvqR2DRbSXgWl8s6gsysBcqx5"],
+] as const;
+
+export const brands = {
+  amare: {
+    voice: "Humor elegante, identificación y doctores a cámara.",
+    palette: [["Crema", "#FBF8F4"], ["Nude", "#EDE3D8"], ["Almendra", "#D9C3A9"], ["Dorado", "#9A7D47"], ["Chocolate", "#5D4225"]],
+    reels: ["r11", "switch", "botox", "hidrafacial", "diciembre"],
+  },
+  celis: {
+    voice: "Delicadeza, ciencia y cercanía. Luz natural y tonos claros.",
+    palette: [["Crema", "#F3ECE2"], ["Durazno", "#E9BFA3"], ["Arena", "#BEAC9C"], ["Camel", "#AF9B82"], ["Tinta", "#151515"]],
+    reels: ["pielsinfiltros", "testimonio", "manifiesto", "r16", "ciclos"],
+  },
+};
+
+export type Sys = { n: string; icon: string; problem: string; tool: string; result: string; img?: string };
+export const systems: Sys[] = [
+  { n: "pipe", icon: "cut", problem: "Horas buscando la mejor toma entre muchas grabaciones.", tool: "Transcribe en el computador, Claude elige las frases y arma el corte para DaVinci o Final Cut. Subtítulos animados en cinco estilos.", result: "Del material crudo al primer corte en minutos.", img: "estilo-pop.png" },
+  { n: "Gargantua", icon: "orbit", problem: "Varias marcas, piezas y pendientes al mismo tiempo.", tool: "Mi día por franjas, tablero de piezas y un chat donde escribo normal y Claude arma la ficha.", result: "Siempre sé qué toca ahora.", img: "gargantua.jpg" },
+  { n: "Feed Simulator", icon: "grid", problem: "No saber cómo se ve el mes antes de publicarlo.", tool: "Un perfil de Instagram de prueba para ordenar fotos y reels arrastrando.", result: "La cuadrícula se aprueba antes de existir.", img: "feed.jpg" },
+  { n: "Descargador", icon: "down", problem: "Referencias regadas en Pinterest, TikTok y YouTube.", tool: "Copio un enlace y se descarga solo desde la barra del Mac.", result: "Un tablero de referencias sin duplicados." },
 ];

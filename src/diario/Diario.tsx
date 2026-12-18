@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent, MotionValue, AnimatePresence } from "framer-motion";
-import { M, cv, pages, canva, reels, ff, tools, films, product, apps } from "./data";
-import type { Reel } from "../zoom/data";
+import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence } from "framer-motion";
+import { M, hero, links, pins, skills, exp, chapters, igCount, portfolios, sara, brands, systems, reels, ff, films, Reel } from "./data";
 import "./diario.css";
+
+type Open =
+  | { kind: "video"; src: string; poster?: string; t: string; sub?: string; text?: string }
+  | { kind: "frame"; src: string; t: string; sub?: string; ratio: "v" | "h" | "doc" }
+  | { kind: "img"; src: string; t: string; text?: string };
+
+const allReels = [...reels, ...ff];
+const reelOpen = (r: Reel): Open => ({ kind: "video", src: `${M}/v/${r.k}.mp4`, poster: `${M}/v/${r.k}.jpg`, t: r.t, sub: `${r.c} · ${r.g}`, text: r.p });
 
 /* ---------- intro: la cámara baja al escritorio ---------- */
 function Intro({ done }: { done: () => void }) {
   useEffect(() => {
-    const t = setTimeout(done, 2900);
+    const t = setTimeout(done, 3000);
     const skip = () => done();
     addEventListener("wheel", skip, { once: true });
     addEventListener("touchmove", skip, { once: true });
@@ -20,18 +27,14 @@ function Intro({ done }: { done: () => void }) {
     };
   }, [done]);
   return (
-    <motion.div className="di-intro" exit={{ opacity: 0 }} transition={{ duration: 0.6 }} onClick={done}>
-      <motion.div
-        className="di-intro-desk"
-        initial={{ scale: 2.6, filter: "blur(10px)", rotate: -8 }}
-        animate={{ scale: 1, filter: "blur(0px)", rotate: -2 }}
-        transition={{ duration: 2, ease: [0.2, 0.7, 0.1, 1] }}
-      >
+    <motion.div className="di-intro" exit={{ opacity: 0 }} transition={{ duration: 0.7 }} onClick={done}>
+      <div className="di-intro-light" />
+      <motion.div initial={{ scale: 2.8, filter: "blur(12px)", rotate: -10 }} animate={{ scale: 1, filter: "blur(0px)", rotate: -2 }} transition={{ duration: 2.1, ease: [0.2, 0.7, 0.1, 1] }}>
         <div className="di-intro-book paper">
           <motion.span initial={{ clipPath: "inset(0 100% 0 0)" }} animate={{ clipPath: "inset(0 0% 0 0)" }} transition={{ delay: 1.1, duration: 1.1 }}>
             Pipe te cuenta
           </motion.span>
-          <motion.small initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }}>
+          <motion.small initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.1 }}>
             diario de creación
           </motion.small>
         </div>
@@ -40,283 +43,380 @@ function Intro({ done }: { done: () => void }) {
   );
 }
 
-/* ---------- objetos del escritorio, con parallax ---------- */
-function Float({ p, speed, className, children, style }: { p: MotionValue<number>; speed: number; className: string; children?: ReactNode; style?: object }) {
-  const y = useTransform(p, [0, 1], [0, -speed]);
-  return (
-    <motion.div className={className} style={{ y, ...style }}>
-      {children}
-    </motion.div>
-  );
-}
-
+/* ---------- el escritorio visto desde arriba: la cámara sube y se mueve ---------- */
 function Desk() {
   const { scrollYProgress: p } = useScroll();
-  const r = useTransform(p, [0, 1], [0, 40]);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 40, damping: 20 });
+  const sy = useSpring(my, { stiffness: 40, damping: 20 });
+  useEffect(() => {
+    const m = (e: PointerEvent) => {
+      mx.set((e.clientX / innerWidth - 0.5) * 30);
+      my.set((e.clientY / innerHeight - 0.5) * 30);
+    };
+    addEventListener("pointermove", m);
+    return () => removeEventListener("pointermove", m);
+  }, [mx, my]);
+  const scale = useTransform(p, [0, 1], [1.08, 1.22]);
+  const rot = useTransform(p, [0, 1], [0, 3]);
+  const lx = useTransform(sx, (v) => `${50 + v}%`);
+  const ly = useTransform(sy, (v) => `${24 + v}%`);
+  const lamp = useTransform([lx, ly] as MotionValue[], ([x, y]) => `radial-gradient(ellipse 60% 55% at ${x} ${y}, rgba(255,176,92,.34), rgba(255,140,60,.08) 45%, transparent 70%)`);
   return (
     <div className="di-desk" aria-hidden>
-      <div className="di-bloom di-bloom-m" />
-      <div className="di-bloom di-bloom-o" />
-      <Float p={p} speed={900} className="di-obj di-pola" style={{ left: "3%", top: "20%", rotate: -9 }}>
-        <img src={`${M}/ig/ig2016.jpg`} alt="" />
-        <i>2016</i>
-      </Float>
-      <Float p={p} speed={1500} className="di-obj di-pola" style={{ right: "4%", top: "30%", rotate: 7 }}>
-        <img src={`${M}/ig/ig2019.jpg`} alt="" />
-        <i>2019</i>
-      </Float>
-      <Float p={p} speed={600} className="di-obj di-pola di-pola-s" style={{ left: "6%", top: "64%", rotate: 5 }}>
-        <img src={`${M}/ig/ig2024.jpg`} alt="" />
-        <i>Medellín</i>
-      </Float>
-      <Float p={p} speed={1200} className="di-obj di-pola di-pola-s" style={{ right: "7%", top: "88%", rotate: -6 }}>
-        <img src={`${M}/p/be_67e4ac.jpg`} alt="" />
-        <i>Gaia</i>
-      </Float>
-      <Float p={p} speed={400} className="di-obj di-pencil" style={{ right: "12%", top: "8%" }}>
-        <motion.div style={{ rotate: r }} />
-      </Float>
-      <Float p={p} speed={250} className="di-obj di-ring" style={{ left: "14%", top: "40%" }} />
-      <Float p={p} speed={1800} className="di-obj di-tape" style={{ left: "40%", top: "120%", rotate: 14 }} />
+      <motion.div className="di-wood" style={{ scale, rotate: rot, x: sx, y: sy }} />
+      <motion.div className="di-lamp" style={{ background: lamp }} />
+      <div className="di-blue" />
       <div className="di-grain" />
+      <div className="di-vignette" />
     </div>
   );
 }
 
-/* ---------- hoja de vida ---------- */
-function Bar({ n, v, i }: { n: string; v: number; i: number }) {
+/* ---------- 1. Hola, soy Felipe ---------- */
+function Hero({ open }: { open: (o: Open) => void }) {
+  const { scrollY } = useScroll();
+  const pinY = useTransform(scrollY, [0, 800], [0, -160]);
   return (
-    <div className="di-bar">
-      <span>{n}</span>
-      <div className="di-bar-track">
-        <motion.div
-          className="di-bar-fill"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${v}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.05 * i, ease: [0.2, 0.7, 0.2, 1] }}
-        />
-        {Array.from({ length: 10 }).map((_, k) => (
-          <i key={k} style={{ left: `${k * 10}%` }} />
+    <section className="di-hero" id="inicio">
+      <motion.div className="di-pins" style={{ y: pinY }}>
+        {pins.map((p, i) => (
+          <motion.a
+            key={p.t}
+            href={p.go}
+            className="di-pin"
+            style={{ left: p.x, top: p.y, rotate: p.rot }}
+            initial={{ opacity: 0, y: -30, scale: 1.2 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ delay: 0.4 + i * 0.12, type: "spring", stiffness: 200, damping: 14 }}
+            whileHover={{ rotate: 0, scale: 1.08 }}
+          >
+            <i className="di-thumbtack" />
+            <img src={`${M}/${p.img}`} alt="" />
+            <span>{p.t}</span>
+          </motion.a>
         ))}
-      </div>
-      <b>{Math.round(v / 10)}</b>
-    </div>
+      </motion.div>
+      <motion.article className="di-hero-card paper" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.9 }}>
+        <button className="di-hero-photo" onClick={() => open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence })} aria-label="Ver foto">
+          <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
+        </button>
+        <div className="di-hero-text">
+          <p className="di-kicker">Hola, soy</p>
+          <h1>{hero.name}</h1>
+          <p className="di-essence">{hero.essence}</p>
+          <p className="di-role">{hero.role}</p>
+          <nav className="di-links">
+            {links.map(([t, u]) => (
+              <a key={t} href={u} target={u.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+                {t}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </motion.article>
+      <p className="di-scroll di-hand">baja despacio ↓</p>
+    </section>
   );
 }
 
-function CV() {
+/* ---------- 2. Habilidades que se llenan ---------- */
+function Skills() {
   return (
-    <section className="di-cv-wrap" id="cv">
-      <motion.article className="di-cv paper" initial={{ y: 60, opacity: 0, rotate: 2 }} animate={{ y: 0, opacity: 1, rotate: -0.8 }} transition={{ duration: 0.9 }}>
+    <section className="di-sec" id="habilidades">
+      <motion.article className="di-sheet-v paper" initial={{ y: 60, rotate: 1.5, opacity: 0 }} whileInView={{ y: 0, rotate: -0.6, opacity: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.8 }}>
         <span className="di-tape-on" />
-        <header className="di-cv-head">
-          <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
-          <div>
-            <h1>{cv.name}</h1>
-            <p className="di-role">{cv.role}</p>
-            <p className="di-hand">{cv.line}</p>
-          </div>
-        </header>
-
-        <div className="di-cv-grid">
-          <div>
-            <h2>Talentos</h2>
-            <ul className="di-chips">
-              {cv.talents.map((t, i) => (
-                <li key={t} className={i % 3 === 0 ? "o" : i % 3 === 1 ? "m" : ""}>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <h2>Experiencia</h2>
-            <ol className="di-exp">
-              {cv.exp.map(([y, n, d]) => (
-                <li key={n}>
-                  <b>{y}</b>
-                  <div>
-                    <strong>{n}</strong>
-                    <span>{d}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-          <div>
-            <h2>Habilidades</h2>
-            <div className="di-bars">
-              {cv.skills.map(([n, v], i) => (
-                <Bar key={n} n={n} v={v} i={i} />
-              ))}
-            </div>
-            <div className="di-cv-contact">
-              <a href="https://wa.me/573022441587?text=Hola%20Felipe,%20vi%20tu%20portafolio" target="_blank" rel="noreferrer">WhatsApp</a>
-              <a href="mailto:felipehinca@gmail.com">felipehinca@gmail.com</a>
-              <a href="https://instagram.com/felipe.hinca" target="_blank" rel="noreferrer">@felipe.hinca</a>
-              <a href="https://behance.net/felipehinca" target="_blank" rel="noreferrer">Behance</a>
-            </div>
-          </div>
+        <h2 className="di-h2">Lo que sé hacer</h2>
+        <div className="di-skills">
+          {skills.map((s, i) => (
+            <SkillRow key={s.n} s={s} i={i} />
+          ))}
         </div>
-        <p className="di-next di-hand">abre el diario ↓</p>
       </motion.article>
     </section>
   );
 }
 
-/* ---------- piezas del diario ---------- */
-function Pola({ src, cap, rot = 0, onClick }: { src: string; cap?: string; rot?: number; onClick?: () => void }) {
+function SkillRow({ s, i }: { s: (typeof skills)[number]; i: number }) {
+  const [full, setFull] = useState(false);
   return (
-    <figure className="di-ph" style={{ rotate: `${rot}deg` }} onClick={onClick}>
-      <img src={src} alt={cap || ""} loading="lazy" />
-      {cap && <figcaption>{cap}</figcaption>}
-    </figure>
+    <div className="di-skill">
+      <div className="di-skill-top">
+        <b>{s.n}</b>
+        <div className="di-bar-track">
+          <motion.div
+            className={`di-bar-fill ${i % 2 ? "b" : ""}`}
+            initial={{ width: 0 }}
+            whileInView={{ width: `${s.v}%` }}
+            viewport={{ once: true, margin: "-10%" }}
+            transition={{ duration: 1.1, delay: 0.08 * (i % 4), ease: [0.2, 0.7, 0.2, 1] }}
+            onAnimationComplete={() => setFull(true)}
+          />
+          {Array.from({ length: 10 }).map((_, k) => (
+            <i key={k} style={{ left: `${k * 10}%` }} />
+          ))}
+        </div>
+        <motion.span className="di-lvl" initial={{ scale: 0 }} animate={full ? { scale: [0, 1.4, 1] } : {}} transition={{ duration: 0.4 }}>
+          {Math.round(s.v / 10)}
+        </motion.span>
+      </div>
+      <ul className="di-tools-chips">
+        {s.tools.map((t, k) => (
+          <motion.li key={t} initial={{ opacity: 0, y: 8 }} animate={full ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.06 * k }}>
+            {t}
+          </motion.li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-function ReelMini({ r, open, rot = 0 }: { r: Reel; open: (r: Reel) => void; rot?: number }) {
-  const v = useRef<HTMLVideoElement>(null);
+/* ---------- 3. Experiencia: línea horizontal ---------- */
+function Experience() {
+  const [on, setOn] = useState(exp.length - 2);
   return (
-    <button
-      className="di-reel"
-      style={{ rotate: `${rot}deg` }}
-      onClick={() => open(r)}
-      onMouseEnter={() => v.current?.play().catch(() => {})}
-      onMouseLeave={() => v.current?.pause()}
-      aria-label={`Ver ${r.t}`}
-    >
-      <video ref={v} src={`${M}/v/${r.k}.mp4`} poster={`${M}/v/${r.k}.jpg`} muted loop playsInline preload="none" />
-      <span>{r.t}</span>
-    </button>
+    <section className="di-sec" id="experiencia">
+      <motion.article className="di-sheet-v di-sheet-wide paper" initial={{ y: 60, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.8 }}>
+        <h2 className="di-h2">Mi camino</h2>
+        <div className="di-exp-line">
+          <div className="di-exp-rail" />
+          {exp.map(([y, t], i) => (
+            <button key={t} className={`di-exp-node ${on === i ? "on" : ""}`} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
+              <i />
+              <b>{y}</b>
+              <span>{t}</span>
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={on} className="di-exp-card" initial={{ opacity: 0, y: 10, rotate: -1 }} animate={{ opacity: 1, y: 0, rotate: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
+            <span className="di-kicker">{exp[on][0]}</span>
+            <h3>{exp[on][1]}</h3>
+            <p>{exp[on][2]}</p>
+          </motion.div>
+        </AnimatePresence>
+      </motion.article>
+    </section>
   );
 }
 
-function Media({ id, open }: { id: string; open: (r: Reel) => void }) {
-  const rr = (ks: string[]) => [...reels, ...ff].filter((r) => ks.includes(r.k));
+/* ---------- 4. El diario ---------- */
+function Spiral() {
+  const n = igCount;
+  return (
+    <div className="di-spiral">
+      {Array.from({ length: n }).map((_, k) => {
+        const idx = n - 1 - k; // la primera foto en el centro
+        const a = k * 0.62;
+        const r = 10 + k * 5.4;
+        const s = 0.55 + k * 0.012;
+        return (
+          <motion.a
+            key={idx}
+            href="https://instagram.com/felipe.hinca"
+            target="_blank"
+            rel="noreferrer"
+            className="di-sp"
+            style={{ left: `calc(50% + ${Math.cos(a) * r}px)`, top: `calc(50% + ${Math.sin(a) * r * 0.86}px)`, rotate: (k % 5) * 3 - 6, zIndex: k, scale: s }}
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: s }}
+            viewport={{ once: true }}
+            transition={{ delay: k * 0.025 }}
+            whileHover={{ scale: 1.7, rotate: 0, zIndex: 99 }}
+          >
+            <img src={`${M}/ig/t/${String(idx).padStart(2, "0")}.jpg`} alt="" loading="lazy" />
+          </motion.a>
+        );
+      })}
+    </div>
+  );
+}
+
+function Arc({ ks, open, size = 120 }: { ks: string[]; open: (o: Open) => void; size?: number }) {
+  const list = ks.map((k) => allReels.find((r) => r.k === k)!).filter(Boolean);
+  const n = list.length;
+  return (
+    <div className="di-arc" style={{ height: size * 2.2 }}>
+      {list.map((r, i) => {
+        const t = n === 1 ? 0 : i / (n - 1) - 0.5;
+        return (
+          <motion.button
+            key={r.k}
+            className="di-arc-card"
+            style={{ width: size, left: `calc(50% + ${t * n * size * 0.6}px - ${size / 2}px)`, top: Math.abs(t) * size * 0.7, rotate: t * 26 }}
+            whileHover={{ y: -24, rotate: 0, scale: 1.08, zIndex: 9 }}
+            onClick={() => open(reelOpen(r))}
+            aria-label={`Ver ${r.t}`}
+          >
+            <img src={`${M}/v/${r.k}.jpg`} alt="" loading="lazy" />
+            <span>{r.t}</span>
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Icon({ k }: { k: string }) {
+  const p: Record<string, ReactNode> = {
+    cut: <path d="M6 6l12 12M6 18L18 6M4 6a2 2 0 104 0 2 2 0 00-4 0zm0 12a2 2 0 104 0 2 2 0 00-4 0z" />,
+    orbit: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)" />
+      </>
+    ),
+    grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
+    down: <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16" />,
+  };
+  return (
+    <svg viewBox="0 0 24 24" className="di-icon" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      {p[k]}
+    </svg>
+  );
+}
+
+function Palette({ c }: { c: string[][] }) {
+  return (
+    <div className="di-pal">
+      {c.map(([n, h]) => (
+        <div key={n}>
+          <i style={{ background: h }} />
+          <span>{n}</span>
+          <small>{h}</small>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Media({ id, open, go }: { id: string; open: (o: Open) => void; go: (id: string) => void }) {
   switch (id) {
     case "mirada":
       return (
-        <div className="di-collage">
-          <Pola src={`${M}/ig/ig2016.jpg`} cap="2016 · la primera ventana" rot={-4} />
-          <Pola src={`${M}/ig/ig2019.jpg`} cap="2019" rot={3} />
-          <Pola src={`${M}/p/be_f89c97.jpg`} cap="Siluetas" rot={-2} />
+        <div className="di-col">
+          <Spiral />
+          <p className="di-foot-notes">
+            <sup>1</sup>{" "}
+            <a href={portfolios[0].url.replace("?embed", "")} target="_blank" rel="noreferrer">
+              Portafolio
+            </a>{" "}
+            · <sup>2</sup>{" "}
+            <a href="https://instagram.com/felipe.hinca" target="_blank" rel="noreferrer">
+              Instagram
+            </a>{" "}
+            · <sup>3</sup>{" "}
+            <a href="https://behance.net/felipehinca" target="_blank" rel="noreferrer">
+              Behance
+            </a>
+          </p>
         </div>
       );
-    case "cine":
+    case "audiovisual":
       return (
         <div className="di-films">
-          {films.slice(0, 4).map(([yt, t, , r], i) => (
-            <a key={yt} href={`https://www.youtube.com/watch?v=${yt}`} target="_blank" rel="noreferrer" style={{ rotate: `${(i % 2 ? 2 : -2)}deg` }}>
+          {films.slice(0, 4).map(([yt, t, d, r], i) => (
+            <motion.button key={yt} whileHover={{ y: -6, rotate: 0 }} style={{ rotate: i % 2 ? 1.5 : -1.5 }} onClick={() => open({ kind: "frame", src: `https://www.youtube.com/embed/${yt}?autoplay=1`, t, sub: `${d} · ${r}`, ratio: "h" })}>
               <img src={`${M}/p/yt_${yt}.jpg`} alt="" loading="lazy" />
               <span>
                 {t} <i>· {r}</i>
               </span>
-            </a>
+            </motion.button>
           ))}
         </div>
       );
-    case "foto":
+    case "envivo":
       return (
-        <div className="di-foto">
-          <div className="di-grid4">
-            {product.slice(0, 4).map((k, i) => (
-              <Pola key={k} src={`${M}/p/prod_IMG_${k}.jpg`} rot={i % 2 ? 2 : -2} />
-            ))}
-          </div>
-          <div className="di-embeds">
-            {canva.map(([t, u]) => (
-              <iframe key={t} src={u} title={t} loading="lazy" allowFullScreen />
-            ))}
-          </div>
-        </div>
-      );
-    case "calle":
-      return (
-        <div className="di-collage">
-          <Pola src={`${M}/ig/ig2021.jpg`} cap="2021" rot={-3} />
-          <Pola src={`${M}/ig/ig2024.jpg`} cap="2024 · Medellín" rot={2} />
-          <Pola src={`${M}/ig/iggrid.jpg`} cap="@felipe.hinca" rot={-1} />
+        <div className="di-port">
+          {portfolios.map((p, i) => (
+            <motion.button key={p.t} whileHover={{ y: -8, rotate: 0 }} style={{ rotate: i ? 3 : -3 }} onClick={() => open({ kind: "frame", src: p.url, t: p.t, ratio: "doc" })}>
+              <img src={`${M}/${p.img}`} alt="" />
+              <b>{p.t}</b>
+              <span className="di-hand">abrir portafolio →</span>
+            </motion.button>
+          ))}
         </div>
       );
     case "codigo":
       return (
-        <div className="di-apps">
-          {apps.map(([t, d, u]) => (
-            <a key={t} href={u} target="_blank" rel="noreferrer">
+        <div className="di-notes">
+          {[
+            ["Riwi", "Bootcamp de desarrollo, 2025"],
+            ["Lo que uso", "React · Python · Swift · bases de datos"],
+            ["Lo que entendí", "Puedo construir mis propias herramientas"],
+          ].map(([t, d], i) => (
+            <div key={t} className={`di-note n${i}`}>
               <b>{t}</b>
               <span>{d}</span>
-            </a>
+            </div>
           ))}
+          <button className="di-btn" onClick={() => go("sistemas")}>
+            Ver mis sistemas →
+          </button>
         </div>
       );
     case "fullface":
-      return (
-        <div className="di-reels">
-          {rr(["ffojeras", "ff1", "ff9", "ffacopio"]).map((r, i) => (
-            <ReelMini key={r.k} r={r} open={open} rot={i % 2 ? 2 : -2} />
-          ))}
-        </div>
-      );
+      return <Arc ks={["ffojeras", "ff1", "ff9", "ffacopio", "fffeed7", "fftestimonio", "ffvalentin"]} open={open} size={110} />;
     case "sara":
       return (
-        <div className="di-reels">
-          {rr(["sara", "amwc"]).map((r, i) => (
-            <ReelMini key={r.k} r={r} open={open} rot={i % 2 ? 2 : -2} />
+        <div className="di-eps">
+          {sara.map(([t, id], i) => (
+            <motion.button key={id} whileHover={{ y: -8, rotate: 0 }} style={{ rotate: (i - 2) * 2 }} onClick={() => open({ kind: "frame", src: `https://drive.google.com/file/d/${id}/preview`, t, sub: "Sara se pregunta", ratio: "v" })}>
+              <div className="di-ep-cover">
+                <small>Sara se pregunta</small>
+                <b>{String(i + 1).padStart(2, "0")}</b>
+                <i>▶</i>
+              </div>
+              <span>{t}</span>
+            </motion.button>
           ))}
-          <Pola src="/media/p/sara-portada.jpg" rot={3} />
         </div>
       );
     case "amare":
+    case "celis": {
+      const b = brands[id];
       return (
-        <div className="di-reels">
-          {rr(["hidrafacial", "pielsinfiltros", "botox", "switch"]).map((r, i) => (
-            <ReelMini key={r.k} r={r} open={open} rot={i % 2 ? 2 : -2} />
+        <div className="di-col">
+          <Arc ks={b.reels} open={open} size={100} />
+          <div className="di-brand">
+            <Palette c={b.palette} />
+            <p className="di-hand">{b.voice}</p>
+          </div>
+        </div>
+      );
+    }
+    case "sistemas":
+      return (
+        <div className="di-sys">
+          {systems.map((s, i) => (
+            <motion.button key={s.n} className="di-sys-card" style={{ rotate: i % 2 ? 1.2 : -1.2 }} whileHover={{ y: -6, rotate: 0 }} onClick={() => open(s.img ? { kind: "img", src: `${M}/tools/${s.img}`, t: s.n, text: s.tool } : { kind: "img", src: "", t: s.n, text: s.tool })}>
+              <Icon k={s.icon} />
+              <b>{s.n}</b>
+              <span className="di-sys-p">{s.problem}</span>
+              <span className="di-hand">{s.result}</span>
+            </motion.button>
           ))}
         </div>
       );
-    case "celis":
-      return (
-        <div className="di-reels">
-          {rr(["testimonio", "manifiesto", "r16", "ciclos"]).map((r, i) => (
-            <ReelMini key={r.k} r={r} open={open} rot={i % 2 ? 2 : -2} />
-          ))}
-        </div>
-      );
-    case "sistema":
-      return (
-        <div className="di-tools">
-          {tools.slice(0, 4).map((t) => (
-            <div key={t.n}>
-              {t.img ? <img src={`${M}/tools/${t.img}`} alt="" loading="lazy" /> : t.imgs ? <img src={`${M}/tools/${t.imgs[0]}`} alt="" loading="lazy" /> : null}
-              <b>{t.n}</b>
-              <span>{t.k}</span>
-            </div>
-          ))}
-        </div>
-      );
-    case "hoy":
+    case "hablemos":
       return (
         <div className="di-hoy">
-          <a className="di-btn" href="https://wa.me/573022441587?text=Hola%20Felipe,%20vi%20tu%20portafolio" target="_blank" rel="noreferrer">
-            Escríbeme por WhatsApp
-          </a>
-          <a className="di-btn di-btn-l" href="mailto:felipehinca@gmail.com">
-            felipehinca@gmail.com
-          </a>
-          <a className="di-btn di-btn-l" href="https://linkedin.com/in/felipehinca" target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
+          {links.map(([t, u], i) => (
+            <a key={t} className={`di-btn ${i ? "di-btn-l" : ""}`} href={u} target={u.startsWith("http") ? "_blank" : undefined} rel="noreferrer">
+              {i ? t : "Escríbeme por WhatsApp"}
+            </a>
+          ))}
         </div>
       );
   }
   return null;
 }
 
-/* ---------- el diario: scroll vertical, hojas horizontales ---------- */
-function Diary({ open }: { open: (r: Reel) => void }) {
+function Diary({ open }: { open: (o: Open) => void }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const n = pages.length;
-  // cada hoja se queda quieta un rato y luego pasa a la siguiente
+  const n = chapters.length;
   const pos = useTransform(scrollYProgress, (p) => {
     const v = Math.min(n - 1, Math.max(0, p * (n - 1)));
     const f = Math.floor(v);
@@ -325,69 +425,82 @@ function Diary({ open }: { open: (r: Reel) => void }) {
   });
   const [cur, setCur] = useState(0);
   useMotionValueEvent(pos, "change", (v) => setCur(Math.round(v)));
-  const tlX = useTransform(pos, (v) => -(v * 160 + 80));
-
   const go = (i: number) => {
     const el = ref.current;
-    if (!el) return;
-    const top = el.offsetTop + (i / (n - 1)) * (el.offsetHeight - innerHeight);
-    scrollTo({ top, behavior: "smooth" });
+    if (!el || i < 0) return;
+    scrollTo({ top: el.offsetTop + (i / (n - 1)) * (el.offsetHeight - innerHeight) + 2, behavior: "smooth" });
   };
+  const goId = (id: string) => go(chapters.findIndex((c) => c.id === id));
+
+  // los pines de la portada (#mirada, #fullface…) abren su hoja
+  useEffect(() => {
+    const h = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest("a");
+      const id = a?.getAttribute("href")?.slice(1);
+      if (id && chapters.some((c) => c.id === id)) {
+        e.preventDefault();
+        goId(id);
+      }
+    };
+    addEventListener("click", h);
+    return () => removeEventListener("click", h);
+  });
 
   return (
-    <section ref={ref} className="di-diary" style={{ height: `${n * 90}vh` }} id="diario">
+    <section ref={ref} className="di-diary" style={{ height: `${n * 95}vh` }} id="diario">
       <div className="di-stick">
         <div className="di-book">
-          <div className="di-spine" />
-          {pages.map((pg, i) => (
-            <Sheet key={pg.id} i={i} pos={pos} pg={pg} open={open} />
+          <div className="di-book-base paper" />
+          {chapters.map((c, i) => (
+            <Page key={c.id} i={i} pos={pos} c={c} open={open} go={goId} />
           ))}
-          <nav className="di-tabs" aria-label="Capítulos del diario">
-            {pages.map((pg, i) => (
-              <button key={pg.id} className={`c-${pg.color} ${cur === i ? "on" : ""}`} onClick={() => go(i)}>
-                {pg.tab}
+          <nav className="di-tabs" aria-label="Capítulos">
+            {chapters.map((c, i) => (
+              <button key={c.id} className={cur === i ? "on" : ""} onClick={() => go(i)}>
+                {c.tab}
               </button>
             ))}
           </nav>
         </div>
-        <div className="di-timeline" aria-hidden>
-          <div className="di-tl-mark" />
-          <motion.div className="di-tl-track" style={{ x: tlX }}>
-            {pages.map((pg, i) => (
-              <div key={pg.id} className={`di-tl-tick ${cur === i ? "on" : ""}`}>
-                <b>{pg.y}</b>
-                <span>{pg.tab}</span>
-              </div>
-            ))}
-          </motion.div>
+        <div className="di-progress">
+          {chapters.map((c, i) => (
+            <i key={c.id} className={i <= cur ? "on" : ""} />
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function Sheet({ i, pos, pg, open }: { i: number; pos: MotionValue<number>; pg: (typeof pages)[number]; open: (r: Reel) => void }) {
+function Page({ i, pos, c, open, go }: { i: number; pos: MotionValue<number>; c: (typeof chapters)[number]; open: (o: Open) => void; go: (id: string) => void }) {
   const d = useTransform(pos, (v) => i - v);
-  const x = useTransform(d, (v) => `${v * 104}%`);
-  const rotY = useTransform(d, (v) => Math.max(-50, Math.min(50, -v * 38)));
-  const o = useTransform(d, (v) => 1 - Math.min(1, Math.abs(v) * 0.9));
-  const inner = useTransform(d, (v) => `${v * -18}%`);
+  // la hoja anterior se levanta y gira sobre el lomo, como un libro
+  const rotY = useTransform(d, (v) => (v < 0 ? Math.max(-170, v * 170) : 0));
+  const x = useTransform(d, (v) => (v > 0 ? `${Math.min(1, v) * 4}%` : "0%"));
+  const o = useTransform(d, (v) => (v < -0.98 || v > 1.4 ? 0 : 1));
+  const z = useTransform(d, (v) => Math.round(100 - Math.abs(v) * 10));
+  const shade = useTransform(d, (v) => (v < 0 ? Math.min(0.5, -v * 0.8) : v > 0 ? 0.25 : 0));
   return (
-    <motion.article className={`di-sheet paper c-${pg.color}`} style={{ x, rotateY: rotY, opacity: o }}>
-      <div className="di-sheet-text">
-        <p className="di-year">{pg.y}</p>
-        <h2>{pg.t}</h2>
-        <p className="di-hand">{pg.s}</p>
+    <motion.article className="di-page paper" style={{ rotateY: rotY, x, opacity: o, zIndex: z }}>
+      <div className="di-page-text">
+        <p className="di-kicker">{c.kicker}</p>
+        <h2>{c.t}</h2>
+        {c.body.map((b, k) => (
+          <p key={k} className={k === 0 ? "di-lead" : "di-body"}>
+            {b}
+          </p>
+        ))}
       </div>
-      <motion.div className="di-sheet-media" style={{ x: inner }}>
-        <Media id={pg.id} open={open} />
-      </motion.div>
+      <div className="di-page-media">
+        <Media id={c.id} open={open} go={go} />
+      </div>
+      <motion.div className="di-page-shade" style={{ opacity: shade }} />
     </motion.article>
   );
 }
 
-/* ---------- reproductor ---------- */
-function Player({ r, close }: { r: Reel | null; close: () => void }) {
+/* ---------- modal ---------- */
+function Modal({ o, close }: { o: Open | null; close: () => void }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && close();
     addEventListener("keydown", k);
@@ -395,14 +508,16 @@ function Player({ r, close }: { r: Reel | null; close: () => void }) {
   }, [close]);
   return (
     <AnimatePresence>
-      {r && (
+      {o && (
         <motion.div className="di-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}>
-          <motion.div className="di-modal-in paper" initial={{ scale: 0.9, rotate: -3 }} animate={{ scale: 1, rotate: -1 }} onClick={(e) => e.stopPropagation()}>
-            <video src={`${M}/v/${r.k}.mp4`} poster={`${M}/v/${r.k}.jpg`} controls autoPlay playsInline />
-            <div>
-              <p className="di-year">{r.c}</p>
-              <h3>{r.t}</h3>
-              <p className="di-hand">{r.p}</p>
+          <motion.div className={`di-modal-in paper m-${o.kind === "frame" ? o.ratio : o.kind}`} initial={{ scale: 0.9, rotate: -3, y: 30 }} animate={{ scale: 1, rotate: -0.5, y: 0 }} onClick={(e) => e.stopPropagation()}>
+            {o.kind === "video" && <video src={o.src} poster={o.poster} controls autoPlay playsInline />}
+            {o.kind === "frame" && <iframe src={o.src} title={o.t} allow="autoplay; fullscreen; encrypted-media" allowFullScreen />}
+            {o.kind === "img" && o.src && <img src={o.src} alt={o.t} />}
+            <div className="di-modal-t">
+              {"sub" in o && o.sub && <p className="di-kicker">{o.sub}</p>}
+              <h3>{o.t}</h3>
+              {"text" in o && o.text && <p className="di-body">{o.text}</p>}
               <button className="di-btn" onClick={close}>
                 Cerrar
               </button>
@@ -416,7 +531,7 @@ function Player({ r, close }: { r: Reel | null; close: () => void }) {
 
 export default function Diario() {
   const [intro, setIntro] = useState(() => !sessionStorage.getItem("di-intro"));
-  const [open, setOpen] = useState<Reel | null>(null);
+  const [open, setOpen] = useState<Open | null>(null);
   const end = () => {
     sessionStorage.setItem("di-intro", "1");
     setIntro(false);
@@ -425,24 +540,28 @@ export default function Diario() {
     <div className="di">
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
         <filter id="rough">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="3" />
-          <feDisplacementMap in="SourceGraphic" scale="6" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="7" />
         </filter>
       </svg>
       <AnimatePresence>{intro && <Intro done={end} />}</AnimatePresence>
       <Desk />
       <header className="di-top">
-        <a href="#cv" className="di-hand di-logo">
+        <a href="#inicio" className="di-hand di-logo">
           Pipe <em>te cuenta</em>
         </a>
-        <a href="#diario" className="di-btn di-btn-s">
-          Ver el diario
-        </a>
+        <nav>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#experiencia">Camino</a>
+          <a href="#diario">Diario</a>
+        </nav>
       </header>
-      <CV />
+      <Hero open={setOpen} />
+      <Skills />
+      <Experience />
       <Diary open={setOpen} />
       <footer className="di-foot di-hand">hecho a mano (y con Claude) · Medellín {new Date().getFullYear()}</footer>
-      <Player r={open} close={() => setOpen(null)} />
+      <Modal o={open} close={() => setOpen(null)} />
     </div>
   );
 }
