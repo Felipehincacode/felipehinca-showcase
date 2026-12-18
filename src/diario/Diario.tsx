@@ -87,7 +87,7 @@ function Desk() {
   }, [mx, my]);
   const scale = useTransform(p, [0, 1], [1.08, 1.25]);
   const rot = useTransform(p, [0, 1], [0, 4]);
-  const lamp = useTransform([sx, sy] as MotionValue[], ([x, y]: number[]) => `radial-gradient(ellipse 55% 50% at ${32 + x}% ${22 + y}%, rgba(255,214,160,.30), rgba(255,180,110,.07) 48%, transparent 72%)`);
+  const lamp = useTransform([sx, sy] as MotionValue[], ([x, y]: number[]) => `radial-gradient(ellipse 55% 50% at ${32 + x}% ${22 + y}%, rgba(255,220,170,.42), rgba(255,185,115,.12) 50%, transparent 72%)`);
   return (
     <div className="di-desk" aria-hidden>
       <div className="di-shake">
@@ -95,21 +95,6 @@ function Desk() {
       </div>
       <motion.div className="di-lamp" style={{ background: lamp }} />
       <div className="di-vignette" />
-    </div>
-  );
-}
-
-/* ---------- capa de cámara: cámara digital de 2003 ---------- */
-function Film() {
-  const d = new Date();
-  const stamp = `${String(d.getDate()).padStart(2, "0")} ${String(d.getMonth() + 1).padStart(2, "0")} '${String(d.getFullYear()).slice(2)}`;
-  return (
-    <div className="di-film" aria-hidden>
-      <div className="di-film-grade" />
-      <div className="di-film-lift" />
-      <div className="di-film-flicker" />
-      <div className="di-film-bloom" />
-      <span className="di-stamp">{stamp}</span>
     </div>
   );
 }
@@ -856,7 +841,6 @@ export default function Diario() {
       <Outro />
       <footer className="di-foot di-hand">hecho a mano (y con Claude) · Medellín {new Date().getFullYear()}</footer>
       <Modal o={open} close={() => setOpen(null)} />
-      <Film />
     </div>
   );
 }
