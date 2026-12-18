@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Index from "./pages/Index";
+import ZoomOut from "./zoom/ZoomOut";
 import NotFound from "./pages/NotFound";
 import Preloader from "./components/Preloader";
 
@@ -29,7 +30,8 @@ const App = () => {
               <Preloader key="preloader" onComplete={handlePreloaderComplete} />
             ) : (
               <Routes key="content">
-                <Route path="/" element={<Index />} />
+                <Route path="/" element={<ZoomOut />} />
+                <Route path="/v1" element={<Index />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             )}
