@@ -610,22 +610,62 @@ function Pages({ open }: { open: (o: Open) => void }) {
   );
 }
 
-/* ---------- 5. mis herramientas: un mini readme de cada una ---------- */
+/* ---------- 5. mis herramientas, en la pantalla de mi computador ---------- */
 function MenuMock() {
   return (
     <div className="di-menumock">
-      <div className="di-mm-bar">
-        <span></span>
-        <b>↓</b>
-        <i>12:04</i>
-      </div>
       <div className="di-mm-card">
         <p>pin.it/3xK9…</p>
         <div className="di-mm-prog">
-          <motion.i initial={{ width: "8%" }} animate={{ width: "86%" }} transition={{ duration: 2.4, repeat: Infinity, repeatDelay: 0.8 }} />
+          <motion.i initial={{ width: "8%" }} animate={{ width: "92%" }} transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 0.8 }} />
         </div>
         <small>Auto ● descargando a Referencias/</small>
       </div>
+    </div>
+  );
+}
+
+function PipeAnim() {
+  return (
+    <div className="di-pipeanim">
+      <div className="pa-file pa-in">
+        <img src={`${M}/v/amnacimiento.jpg`} alt="" />
+        <span>video.mov</span>
+      </div>
+      <div className="pa-machine">
+        <b>pipe</b>
+        <i />
+      </div>
+      <div className="pa-out">
+        <div className="pa-tl">
+          {[0, 1, 2].map((r) => (
+            <div key={r} className="pa-track">
+              {[0, 1, 2, 3].map((c) => (
+                <i key={c} style={{ animationDelay: `${1.4 + r * 0.15 + c * 0.12}s`, width: `${14 + ((r + c * 3) % 4) * 7}%` }} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <span className="pa-xml">corte.xml</span>
+      </div>
+    </div>
+  );
+}
+
+function NotifAnim() {
+  const items = [
+    ["AMARE", "Reel del jueves: listo para revisión"],
+    ["Celis", "Guion de la semana: falta aprobar"],
+    ["Hoy", "Grabación 3:00 p. m. · llevar luces"],
+  ];
+  return (
+    <div className="di-notif">
+      {items.map(([t, d], i) => (
+        <motion.div key={t} className="nf" initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.3 + i * 0.5, type: "spring", stiffness: 160, damping: 16 }}>
+          <b>{t}</b>
+          <span>{d}</span>
+        </motion.div>
+      ))}
     </div>
   );
 }
@@ -639,53 +679,69 @@ function Tools({ open }: { open: (o: Open) => void }) {
         <h2 className="di-h2 on-dark">Mis herramientas</h2>
         <p>Para mí no basta con contar una buena historia. Me importan los flujos de trabajo y ser óptimo para sostener estándares de calidad. Por eso construí estas herramientas.</p>
       </div>
-      <div className="di-binder">
-        <nav className="di-cards">
-          {systems.map((x, k) => (
-            <motion.button key={x.n} className={k === i ? "on" : ""} onClick={() => setI(k)} onMouseEnter={() => setI(k)} whileHover={{ x: 8 }} style={{ rotate: k % 2 ? 1 : -1 }}>
-              <b>{x.n}</b>
-              <span className="di-hand">{x.tag}</span>
-            </motion.button>
-          ))}
-        </nav>
-        <AnimatePresence mode="wait">
-          <motion.article key={s.n} className="di-readme paper" initial={{ opacity: 0, x: 40, rotate: 2 }} animate={{ opacity: 1, x: 0, rotate: -0.4 }} exit={{ opacity: 0, x: -30, rotate: -2 }} transition={{ duration: 0.35, ease }}>
-            <header>
-              <span className="di-kicker">README.md</span>
-              <h3>{s.n}</h3>
-              <Hand className="di-readme-tag">{s.tag}</Hand>
-            </header>
-            <div className={`di-shots n${s.imgs.length}`}>
-              {s.imgs.length ? (
-                s.imgs.map((img, k) => (
-                  <motion.button key={img} style={{ rotate: k % 2 ? 1.5 : -1.5 }} whileHover={{ scale: 1.04, rotate: 0 }} onClick={() => open({ kind: "img", src: `${M}/tools/${img}`, t: s.n, text: s.why })}>
-                    <span className="di-tape-on" />
-                    <img src={`${M}/tools/${img}`} alt="" loading="lazy" />
-                  </motion.button>
-                ))
-              ) : (
-                <MenuMock />
-              )}
-            </div>
-            <div className="di-readme-body">
-              <div>
-                <h4>Para qué me sirve</h4>
-                <p>{s.why}</p>
-              </div>
-              <div>
-                <h4>Cómo funciona</h4>
-                <ol>
-                  {s.steps.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ol>
-                <p className="di-made">
-                  <b>Hecho con</b> {s.made}
-                </p>
-              </div>
-            </div>
-          </motion.article>
-        </AnimatePresence>
+      <div className="di-pc">
+        <div className="di-screen">
+          <div className="di-menubar">
+            <b></b>
+            <span>Pipe te cuenta</span>
+            <i>{s.n}</i>
+          </div>
+          <div className="di-desktop">
+            <nav className="di-apps">
+              {systems.map((x, k) => (
+                <button key={x.n} className={k === i ? "on" : ""} onClick={() => setI(k)} onMouseEnter={() => setI(k)}>
+                  <span className="di-appicon">{x.n.slice(0, 1)}</span>
+                  <b>{x.n}</b>
+                </button>
+              ))}
+            </nav>
+            <AnimatePresence mode="wait">
+              <motion.article key={s.n} className="di-window" initial={{ opacity: 0, scale: 0.94, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.28, ease }}>
+                <div className="di-win-bar">
+                  <i />
+                  <i />
+                  <i />
+                  <span>README.md · {s.n}</span>
+                </div>
+                <div className="di-win-body">
+                  <header>
+                    <h3>{s.n}</h3>
+                    <Hand className="di-readme-tag">{s.tag}</Hand>
+                  </header>
+                  <div className="di-shots">
+                    {s.anim === "pipe" && <PipeAnim />}
+                    {s.anim === "notif" && <NotifAnim />}
+                    {s.anim === "dl" && <MenuMock />}
+                    {s.imgs.map((img) => (
+                      <button key={img} onClick={() => open({ kind: "img", src: `${M}/tools/${img}`, t: s.n, text: s.why })}>
+                        <img src={`${M}/tools/${img}`} alt="" loading="lazy" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="di-readme-body">
+                    <div>
+                      <h4>Para qué me sirve</h4>
+                      <p>{s.why}</p>
+                    </div>
+                    <div>
+                      <h4>Cómo funciona</h4>
+                      <ol>
+                        {s.steps.map((x) => (
+                          <li key={x}>{x}</li>
+                        ))}
+                      </ol>
+                      <p className="di-made">
+                        <b>Hecho con</b> {s.made}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            </AnimatePresence>
+          </div>
+        </div>
+        <div className="di-pc-chin" />
+        <div className="di-pc-stand" />
       </div>
     </section>
   );
