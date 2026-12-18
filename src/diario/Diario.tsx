@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
-import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence, useInView, animate } from "framer-motion";
-import { M, hero, links, pins, skills, exp, chapters, igCount, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
+import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence, useInView } from "framer-motion";
+import { M, hero, links, pins, skills, chapters, igCount, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
 import { Lamp, Camera, Cup, Pencil, Clip, FilmStrip, Sd } from "./objects";
 import "./diario.css";
 
@@ -180,96 +180,6 @@ function Pin({ p, scrollY }: { p: (typeof pins)[number]; scrollY: MotionValue<nu
   );
 }
 
-/* ---------- 2. quién soy ahora: barras que se abren en el visor ---------- */
-function Skills() {
-  return (
-    <section className="di-sec" id="habilidades">
-      <motion.article className="di-sheet-v paper" initial={{ y: 80, rotate: 2, opacity: 0 }} whileInView={{ y: 0, rotate: -0.6, opacity: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.9, ease }}>
-        <span className="di-tape-on" />
-        <h2 className="di-h2">Quién soy ahora</h2>
-        <Hand className="di-sub">pasa el mouse o baja despacio: cada barra se abre en el visor</Hand>
-        <div className="di-skills">
-          {skills.map((s) => (
-            <SkillRow key={s.n} s={s} />
-          ))}
-        </div>
-      </motion.article>
-    </section>
-  );
-}
-
-function SkillRow({ s }: { s: (typeof skills)[number] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const center = useInView(ref, { margin: "-44% 0px -44% 0px" });
-  const [hov, setHov] = useState(false);
-  const on = hov || center;
-  const [num, setNum] = useState(0);
-  const numRef = useRef(0);
-  useEffect(() => {
-    const c = animate(numRef.current, on ? s.v : 0, {
-      duration: on ? 0.9 : 0.35,
-      ease: "easeOut",
-      onUpdate: (v) => {
-        numRef.current = v;
-        setNum(Math.round(v));
-      },
-    });
-    return c.stop;
-  }, [on, s.v]);
-  return (
-    <div ref={ref} className={`di-skill ${on ? "on" : ""}`} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
-      <i className="di-vf" />
-      <div className="di-skill-top">
-        <b>{s.n}</b>
-        <div className="di-bar-track">
-          <motion.div className="di-bar-fill" animate={{ width: on ? `${s.v}%` : "4%" }} transition={{ duration: on ? 0.9 : 0.4, ease }} />
-        </div>
-        <span className="di-lvl">{num}</span>
-      </div>
-      <AnimatePresence initial={false}>
-        {on && (
-          <motion.ul className="di-tools-chips" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}>
-            {s.tools.map((t, k) => (
-              <motion.li key={t} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 * k, type: "spring", stiffness: 300, damping: 20 }}>
-                {t}
-              </motion.li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/* ---------- 3. cómo llegué hasta acá ---------- */
-function Experience() {
-  const [on, setOn] = useState(exp.length - 2);
-  return (
-    <section className="di-sec" id="experiencia">
-      <motion.article className="di-sheet-v di-sheet-wide paper" initial={{ y: 80, rotate: -1.5, opacity: 0 }} whileInView={{ y: 0, rotate: 0.4, opacity: 1 }} viewport={{ once: true, margin: "-10%" }} transition={{ duration: 0.9, ease }}>
-        <h2 className="di-h2">Cómo llegué hasta acá</h2>
-        <div className="di-exp-line">
-          <div className="di-exp-rail" />
-          {exp.map(([y, t], i) => (
-            <button key={t} className={`di-exp-node ${on === i ? "on" : ""}`} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}>
-              <i />
-              <b>{y}</b>
-              <span>{t}</span>
-            </button>
-          ))}
-        </div>
-        <AnimatePresence mode="wait">
-          <motion.div key={on} className="di-exp-card" initial={{ opacity: 0, y: 10, rotate: -1 }} animate={{ opacity: 1, y: 0, rotate: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
-            <span className="di-kicker">{exp[on][0]}</span>
-            <h3>{exp[on][1]}</h3>
-            <p>{exp[on][2]}</p>
-          </motion.div>
-        </AnimatePresence>
-      </motion.article>
-    </section>
-  );
-}
-
 /* ---------- 4. el diario ---------- */
 function Spiral() {
   const n = igCount;
@@ -363,8 +273,46 @@ function SaraEp({ i, t, id, open }: { i: number; t: string; id: string; open: (o
   );
 }
 
+function SkillsPage() {
+  const [on, setOn] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => {
+    if (hold) return;
+    const t = setInterval(() => setOn((i) => (i + 1) % skills.length), 2600);
+    return () => clearInterval(t);
+  }, [hold]);
+  const s = skills[on];
+  return (
+    <div className="di-skp" onMouseLeave={() => setHold(false)}>
+      {skills.map((x, i) => (
+        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onMouseEnter={() => (setOn(i), setHold(true))} onClick={() => (setOn(i), setHold(true))}>
+          <i className="di-vf" />
+          <div className="di-skill-top">
+            <b>{x.n}</b>
+            <div className="di-bar-track">
+              <motion.div className="di-bar-fill" animate={{ width: i === on ? `${x.v}%` : "4%" }} transition={{ duration: i === on ? 0.8 : 0.35, ease }} />
+            </div>
+            <span className="di-lvl">{i === on ? x.v : ""}</span>
+          </div>
+        </div>
+      ))}
+      <AnimatePresence mode="wait">
+        <motion.ul key={s.n} className="di-tools-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          {s.tools.map((t, k) => (
+            <motion.li key={t} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 * k, type: "spring", stiffness: 300, damping: 20 }}>
+              {t}
+            </motion.li>
+          ))}
+        </motion.ul>
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function Media({ id, open }: { id: string; open: (o: Open) => void }) {
   switch (id) {
+    case "quien":
+      return <SkillsPage />;
     case "mirada":
       return (
         <div className="di-col">
@@ -548,7 +496,7 @@ function Book({ open }: { open: (o: Open) => void }) {
             <div className="di-edges" />
             <nav className="di-tabs" aria-label="Capítulos">
               {chapters.map((c, i) => (
-                <button key={c.id} className={cur === i ? "on" : ""} style={{ top: `${3 + i * 11.8}%` }} onClick={() => go(i)}>
+                <button key={c.id} className={cur === i ? "on" : ""} style={{ top: `${2 + i * 10.8}%` }} onClick={() => go(i)}>
                   {c.tab}
                 </button>
               ))}
@@ -568,6 +516,16 @@ function Book({ open }: { open: (o: Open) => void }) {
             <span className="di-ribbon" />
           </div>
         </div>
+        <nav className="di-tl" aria-label="Etapas">
+          <i className="di-tl-rail" />
+          {chapters.map((c, i) => (
+            <button key={c.id} className={cur === i ? "on" : i < cur ? "past" : ""} onClick={() => go(i)}>
+              <i />
+              <b>{c.kicker.split(" · ")[0]}</b>
+              <span>{c.tab}</span>
+            </button>
+          ))}
+        </nav>
       </div>
     </section>
   );
@@ -904,8 +862,6 @@ export default function Diario() {
         </a>
       </header>
       <Hero open={setOpen} far={far} skip={skip} />
-      <Skills />
-      <Experience />
       {mobile ? <Pages open={setOpen} /> : <Book open={setOpen} />}
       <Tools open={setOpen} />
       <Outro />

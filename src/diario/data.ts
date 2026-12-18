@@ -53,7 +53,9 @@ export const exp = [
 
 // ---------- capítulos del diario ----------
 export type Chapter = { id: string; tab: string; kicker: string; t: string; body: string[] };
+// la línea de tiempo bajo el libro: cada etapa es un capítulo
 export const chapters: Chapter[] = [
+  { id: "quien", tab: "Quién soy", kicker: "Hoy", t: "Quién soy ahora", body: ["Foto, video, estrategia y sistemas: un solo flujo, de la idea al producto.", "Pasa el mouse por cada barra para ver con qué lo hago."] },
   { id: "mirada", tab: "La mirada", kicker: "Desde pequeño", t: "La mirada", body: ["Aprendí a mirar donde los demás no ven.", "Desde entonces no hago sino sumergirme más en este mundo: me gusta cazar momentos y usar mi sensibilidad a mi favor."] },
   { id: "audiovisual", tab: "Audiovisual", kicker: "2017 – 2022", t: "Lo audiovisual", body: ["En la universidad la foto se volvió movimiento: cortos, videos musicales, dirección de fotografía.", "Aprendí el poder de trabajar en equipo, de darle estructura a las ideas y de lo mucho que se puede hacer con una buena historia."] },
   { id: "envivo", tab: "Foto", kicker: "2023", t: "Foto en vivo", body: ["Esas habilidades me abrieron paso en la fotografía.", "Hice eventos, bodas y fotografía de producto: experimenté muchos tipos de foto, y en vivo aprendí a cazar el momento."] },

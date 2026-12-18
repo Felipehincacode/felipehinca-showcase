@@ -186,9 +186,9 @@
 /* ---------- 4. el libro ---------- */
 .di-diary { position: relative; z-index: 2; }
 .di-snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-.di-stick { position: sticky; top: 0; height: 100vh; z-index: 3; display: grid; place-items: center; padding: 40px 20px 30px; overflow: hidden; }
+.di-stick { position: sticky; top: 0; height: 100vh; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; padding: 30px 20px 20px; overflow: hidden; }
 .di-book-cam { display: grid; place-items: center; }
-.di-book { position: relative; width: min(1180px, 86vw); height: min(640px, 78vh); perspective: 2600px; }
+.di-book { position: relative; width: min(1180px, 86vw); height: min(600px, 70vh); perspective: 2600px; }
 .di-cover { position: absolute; inset: -14px -18px; z-index: 1; border-radius: 8px; background: var(--fiber), var(--tex), linear-gradient(90deg, #2c2420, #3a2f28 48%, #1d1714 50%, #3a2f28 52%, #2c2420); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.04) inset; }
 .di-edges { position: absolute; inset: 0; z-index: 1; border-radius: 3px; background: #e2d9c7; box-shadow: 2px 3px 0 #d6ccb8, 4px 5px 0 #cbc0aa, 6px 7px 0 #beb39c, -2px 3px 0 #d6ccb8, -4px 5px 0 #cbc0aa, -6px 7px 0 #beb39c; }
 .di-face { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; padding: 38px 44px 46px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -201,7 +201,7 @@
 .di-back { transform: rotateY(180deg); }
 .di-curl { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(40, 25, 10, 0.55), transparent 35%, rgba(255, 245, 225, 0.25) 75%, rgba(40, 25, 10, 0.25)); }
 .di-back .di-curl { background: linear-gradient(270deg, rgba(40, 25, 10, 0.55), transparent 35%, rgba(255, 245, 225, 0.25) 75%, rgba(40, 25, 10, 0.25)); }
-.di-ribbon { position: absolute; z-index: 60; left: calc(50% + 70px); top: -16px; width: 10px; height: calc(100% + 70px); background: linear-gradient(90deg, #244d46, #3a7268 50%, #244d46); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%); box-shadow: 0 0 6px rgba(0, 0, 0, 0.4); pointer-events: none; opacity: 0.92; }
+.di-ribbon { position: absolute; z-index: 60; left: calc(50% - 30px); top: -16px; width: 10px; height: calc(100% + 34px); background: linear-gradient(90deg, #244d46, #3a7268 50%, #244d46); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%); box-shadow: 0 0 6px rgba(0, 0, 0, 0.4); pointer-events: none; opacity: 0.92; }
 .di-folio { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font: 300 13px var(--serif); color: var(--mute); }
 
 /* texto impreso en la hoja: se multiplica con la fibra, como tinta */
@@ -217,7 +217,7 @@
 
 /* pestañas: hojas de papel que salen del libro */
 .di-tabs { position: absolute; z-index: 0; top: 0; bottom: 0; right: -98px; width: 120px; }
-.di-tabs button { position: absolute; right: 0; width: 120px; height: 10.5%; border: 0; cursor: pointer; text-align: right; padding: 0 12px 0 0; font: 400 19px Caveat; color: var(--ink); border-radius: 0 8px 8px 0; background: var(--tex), var(--paper-2); box-shadow: 2px 3px 8px -3px rgba(0, 0, 0, 0.7), inset 6px 0 10px -6px rgba(0, 0, 0, 0.3); transition: transform 0.25s, background 0.25s; }
+.di-tabs button { position: absolute; right: 0; width: 120px; height: 9.6%; border: 0; cursor: pointer; text-align: right; padding: 0 12px 0 0; font: 400 19px Caveat; color: var(--ink); border-radius: 0 8px 8px 0; background: var(--tex), var(--paper-2); box-shadow: 2px 3px 8px -3px rgba(0, 0, 0, 0.7), inset 6px 0 10px -6px rgba(0, 0, 0, 0.3); transition: transform 0.25s, background 0.25s; }
 .di-tabs button:hover { transform: translateX(6px); }
 .di-tabs button.on { transform: translateX(12px); background: var(--tex), var(--acc); }
 
@@ -465,3 +465,24 @@
 @media (prefers-reduced-motion: reduce) {
   .di *, .di-shake, .di-hero-stage { transition: none !important; animation: none !important; }
 }
+
+/* habilidades dentro del libro */
+.di-skp { width: 100%; display: flex; flex-direction: column; gap: 2px; }
+.di-skp .di-skill { padding: 7px 12px; cursor: pointer; }
+.di-skp .di-skill-top { grid-template-columns: 170px minmax(0, 1fr) 36px; gap: 12px; }
+.di-skp .di-skill-top b { font-size: 14px; }
+.di-skp .di-tools-chips { margin: 14px 0 0; padding: 0 12px; min-height: 70px; align-content: flex-start; }
+.di-skp .di-lvl { font-size: 20px; }
+
+/* línea de tiempo bajo el libro, una etapa por capítulo */
+.di-tl { position: relative; width: min(1100px, 84vw); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.di-tl-rail { position: absolute; left: 5%; right: 5%; top: 7px; border-top: 2px dashed rgba(238, 230, 216, 0.3); }
+.di-tl button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: none; cursor: pointer; color: rgba(238, 230, 216, 0.55); transition: color 0.25s, transform 0.25s; }
+.di-tl button i { width: 14px; height: 14px; border-radius: 50%; background: #1a1714; box-shadow: inset 0 0 0 2px rgba(238, 230, 216, 0.6); transition: all 0.25s; }
+.di-tl button b { font: 500 11px Inter; letter-spacing: 0.08em; }
+.di-tl button span { font: 400 16px/1 Caveat; }
+.di-tl button:hover { color: var(--cream); transform: translateY(-3px); }
+.di-tl button.past i { background: rgba(159, 214, 194, 0.5); }
+.di-tl button.on { color: var(--cream); }
+.di-tl button.on i { background: var(--acc); box-shadow: 0 0 0 5px rgba(159, 214, 194, 0.25), 0 0 16px var(--acc); transform: scale(1.25); }
+@media (max-width: 860px) { .di-tl { display: none; } .di-skp .di-skill-top { grid-template-columns: 1fr 30px; } }
