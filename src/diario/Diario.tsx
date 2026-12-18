@@ -691,37 +691,68 @@ function Tools({ open }: { open: (o: Open) => void }) {
   );
 }
 
-/* ---------- 6. la caja ---------- */
+/* ---------- 6. la caja: un carrito la tira, cae, se abre y la hoja gira ---------- */
+function Car() {
+  return (
+    <svg viewBox="0 0 260 120" className="di-car-svg">
+      <path d="M20 78 Q22 52 60 48 L92 22 Q100 16 112 16 L172 16 Q184 16 192 26 L214 50 Q244 54 246 78 L246 88 L20 88 Z" fill="#3a7268" />
+      <path d="M100 26 L118 26 L118 50 L80 50 Z M126 26 L170 26 Q178 26 184 34 L196 50 L126 50 Z" fill="#cfe8df" opacity=".9" />
+      <rect x="20" y="70" width="226" height="6" fill="#2a5a52" />
+      <circle cx="232" cy="66" r="5" fill="#ffe2a8" />
+      <g className="di-wheel" style={{ transformOrigin: "70px 90px" }}>
+        <circle cx="70" cy="90" r="20" fill="#1a1714" />
+        <circle cx="70" cy="90" r="8" fill="#cfc6b8" />
+        <rect x="68" y="72" width="4" height="36" fill="#cfc6b8" opacity=".5" />
+      </g>
+      <g className="di-wheel" style={{ transformOrigin: "196px 90px" }}>
+        <circle cx="196" cy="90" r="20" fill="#1a1714" />
+        <circle cx="196" cy="90" r="8" fill="#cfc6b8" />
+        <rect x="194" y="72" width="4" height="36" fill="#cfc6b8" opacity=".5" />
+      </g>
+    </svg>
+  );
+}
+
 function Outro() {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { amount: 0.5 });
-  const [open, setOpen] = useState(false);
-  const [count, setCount] = useState(7);
+  const inView = useInView(ref, { amount: 0.45, once: true });
+  const [ph, setPh] = useState(0); // 1 llega el carro · 2 cae la caja · 3 se abre · 4 la hoja gira
   useEffect(() => {
-    if (!inView || open) return;
-    if (count <= 0) {
-      setOpen(true);
-      return;
-    }
-    const t = setTimeout(() => setCount((c) => c - 1), 1000);
-    return () => clearTimeout(t);
-  }, [inView, count, open]);
+    if (!inView) return;
+    const ts = [setTimeout(() => setPh(1), 50), setTimeout(() => setPh(2), 1500), setTimeout(() => setPh(3), 3300), setTimeout(() => setPh(4), 4300)];
+    return () => ts.forEach(clearTimeout);
+  }, [inView]);
+  const skip = () => setPh((p) => (p < 3 ? 3 : 4));
   return (
     <section ref={ref} className="di-outro" id="contacto">
-      <div className={`di-box-wrap ${open ? "open" : ""}`}>
+      <div className={`di-stage-box ph${ph}`}>
+        <motion.div className="di-car" initial={{ x: "-75vw" }} animate={ph >= 1 ? { x: ph >= 2 ? "80vw" : "-6vw" } : { x: "-75vw" }} transition={ph >= 2 ? { duration: 1.1, ease: "easeIn", delay: 0.15 } : { duration: 1.1, ease: [0.2, 0.8, 0.3, 1] }}>
+          <Car />
+        </motion.div>
         <motion.div
           className="di-box"
           role="button"
           tabIndex={0}
           aria-label="Abrir la caja"
-          onClick={() => setOpen(true)}
-          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setOpen(true)}
-          animate={open ? { rotate: 0, y: 0 } : { rotate: [0, -3, 3, -2, 0], y: [0, -6, 0, -3, 0] }}
-          transition={open ? { duration: 0.3 } : { duration: 1.1, repeat: Infinity, repeatDelay: 0.9 }}
+          onClick={skip}
+          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && skip()}
+          initial={{ x: "-75vw", y: -150, rotate: -6 }}
+          animate={
+            ph === 0 ? { x: "-75vw", y: -150, rotate: -6 } : ph === 1 ? { x: "-6vw", y: -150, rotate: -6 } : { x: 0, y: [-150, -320, 0, -34, 0, -8, 0], rotate: [-6, 14, 0, -3, 0, 0, 0] }
+          }
+          transition={ph === 1 ? { duration: 1.1, ease: [0.2, 0.8, 0.3, 1] } : { duration: 1.2, times: [0, 0.3, 0.62, 0.74, 0.86, 0.94, 1], ease: "easeOut" }}
         >
           <span className="di-box-back" />
-          <motion.div className="di-box-card paper" initial={false} animate={open ? { y: -230, rotate: -3 } : { y: 0, rotate: 0 }} transition={{ type: "spring", stiffness: 80, damping: 13, delay: open ? 0.35 : 0 }}>
-            <p>Pienso fuera de la caja.</p>
+          <motion.div className="di-box-card" initial={false} animate={ph >= 3 ? { y: -250 } : { y: 0 }} transition={{ type: "spring", stiffness: 90, damping: 14 }}>
+            <motion.div className="di-card3d" animate={{ rotateY: ph >= 4 ? 180 : 0 }} transition={{ duration: 0.8, ease }}>
+              <div className="di-card-face paper">
+                <p>Pienso fuera de la caja.</p>
+              </div>
+              <div className="di-card-face di-card-back paper">
+                <b className="di-hand">Es mi principal fortaleza.</b>
+                <span className="di-hand">Cuéntame de tu proyecto y te cuento qué puedo sumarle a tu mirada.</span>
+              </div>
+            </motion.div>
           </motion.div>
           <span className="di-box-lid" />
           <span className="di-box-front">
@@ -729,27 +760,10 @@ function Outro() {
             <strong>Felipe Hincapié</strong>
           </span>
         </motion.div>
-        {!open && (
-          <p className="di-hand di-box-hint">
-            ábrela ✶ <small>{inView ? `se abre sola en ${count}` : ""}</small>
-          </p>
-        )}
       </div>
-      <AnimatePresence>
-        {open && (
-          <motion.div className="di-out-text" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
-            <Hand as="p" className="di-out-a" delay={1}>
-              Es mi principal fortaleza.
-            </Hand>
-            <Hand as="p" className="di-out-b" delay={1.6}>
-              Cuéntame de tu proyecto y te cuento qué puedo sumarle a tu mirada.
-            </Hand>
-            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 2.9 }}>
-              <Contact big />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div className="di-out-contact" initial={{ opacity: 0, y: 20 }} animate={ph >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: 0.7 }}>
+        <Contact big />
+      </motion.div>
     </section>
   );
 }

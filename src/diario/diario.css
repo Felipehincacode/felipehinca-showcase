@@ -325,27 +325,30 @@
 .di-mm-card small { opacity: 0.6; }
 
 /* ---------- 6. la caja ---------- */
-.di-outro { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 220px 20px 80px; }
-.di-box-wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.di-box { position: relative; width: 360px; height: 230px; cursor: pointer; perspective: 900px; outline: none; }
-.di-box-back { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; z-index: 1; background: linear-gradient(#6f5233, #8a6a45); border-radius: 3px; }
-.di-box-card { position: absolute; left: 8%; right: 8%; top: 4%; height: 92%; z-index: 2; display: grid; place-items: center; padding: 20px; }
-.di-box-card p { font: 300 30px/1.1 var(--serif); text-align: center; letter-spacing: -0.02em; }
-.di-box-lid { position: absolute; left: -6px; right: -6px; top: -36px; height: 40px; z-index: 4; background: var(--fiber), linear-gradient(#c39a68, #a97f50); border-radius: 3px; transform-origin: 50% 0; transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.5); }
-.di-box-wrap.open .di-box-lid { z-index: 1; transform: translate(-62%, 30px) rotate(-28deg); }
-.di-box-front { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 3px;
-  background: var(--fiber), var(--tex), linear-gradient(170deg, #c79e6b, #a77d4e); box-shadow: 0 40px 60px -24px rgba(0, 0, 0, 0.9), inset 0 -12px 20px rgba(80, 50, 20, 0.3); }
-.di-box-front::before { content: ""; position: absolute; left: 50%; top: 0; width: 70px; margin-left: -35px; height: 100%; background: rgba(230, 210, 170, 0.35); }
-.di-box-front small { position: relative; font: 400 22px Caveat; color: #3a2a18; }
-.di-box-front strong { position: relative; font: 400 40px/1 var(--serif); letter-spacing: -0.02em; color: #2a1d10; mix-blend-mode: multiply; }
-.di-box::after { content: ""; position: absolute; inset: -14px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(159, 214, 194, 0.6); animation: di-ping 1.6s ease-out infinite; pointer-events: none; }
-.di-box-wrap.open .di-box::after { display: none; }
-@keyframes di-ping { 0% { opacity: 1; transform: scale(0.96); } 100% { opacity: 0; transform: scale(1.12); } }
-.di-box-hint { font-size: 26px; color: var(--cream); }
-.di-box-hint small { font-size: 18px; opacity: 0.6; margin-left: 6px; }
-.di-out-text { display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--cream); text-align: center; }
-.di-out-a { font-size: 34px; }
-.di-out-b { font-size: 30px; max-width: 28ch; line-height: 1.1; opacity: 0.85; margin-bottom: 18px; }
+.di-outro { position: relative; z-index: 2; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 300px 20px 80px; overflow: hidden; }
+.di-stage-box { position: relative; width: 380px; height: 220px; }
+.di-car { position: absolute; left: 50%; bottom: -30px; width: 300px; margin-left: -150px; z-index: 5; filter: drop-shadow(6px 14px 10px rgba(0, 0, 0, 0.55)); }
+.di-car-svg { width: 100%; display: block; }
+.di-wheel { animation: di-spin 0.5s linear infinite; }
+.ph2 .di-wheel, .ph0 .di-wheel { animation-duration: 0.35s; }
+@keyframes di-spin { to { transform: rotate(360deg); } }
+.di-box { position: absolute; inset: 0; z-index: 4; cursor: pointer; outline: none; }
+.di-box-back { position: absolute; left: 0; right: 0; top: -30px; bottom: 0; z-index: 1; background: linear-gradient(#5e442a, #7d5f3e); border-radius: 3px; }
+.di-box-card { position: absolute; left: 6%; right: 6%; top: -10px; height: 250px; z-index: 2; perspective: 1000px; }
+.di-card3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.di-card-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.di-card-face p { font: 300 32px/1.1 var(--serif); letter-spacing: -0.02em; }
+.di-card-back { transform: rotateY(180deg); }
+.di-card-back b { font-size: 30px; font-weight: 600; line-height: 1.05; }
+.di-card-back span { font-size: 24px; line-height: 1.1; color: #3a342c; }
+.di-box-lid { position: absolute; left: -6px; right: -6px; top: -36px; height: 40px; z-index: 4; background: var(--fiber), linear-gradient(#d2ab78, #b58b5a); border-radius: 3px; transform-origin: 0 100%; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.5); }
+.ph3 .di-box-lid, .ph4 .di-box-lid { z-index: 1; transform: translate(-58%, 40px) rotate(-30deg); }
+.di-box-front { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 3px;
+  background: var(--fiber), var(--tex), linear-gradient(170deg, #ddb582, #c09464); box-shadow: 0 40px 60px -24px rgba(0, 0, 0, 0.9), inset 0 -12px 20px rgba(80, 50, 20, 0.25); }
+.di-box-front::before { content: ""; position: absolute; left: 50%; top: 0; width: 64px; margin-left: -32px; height: 100%; background: rgba(245, 230, 200, 0.4); }
+.di-box-front small { position: relative; font: 600 24px Caveat; color: #2a1b0c; }
+.di-box-front strong { position: relative; font: 400 44px/1 var(--serif); letter-spacing: -0.02em; color: #1b1108; }
+.di-out-contact { min-height: 90px; }
 
 .di-foot { position: relative; z-index: 2; text-align: center; font-size: 22px; padding: 30px 0 60px; color: rgba(238, 230, 216, 0.5); }
 
@@ -411,9 +414,9 @@
   .di-readme h3 { font-size: 36px; }
   .di-readme-body { grid-template-columns: 1fr; gap: 16px; }
   .di-shots.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .di-box { width: 290px; height: 190px; }
+  .di-stage-box { width: 300px; height: 180px; } .di-car { width: 220px; margin-left: -110px; }
   .di-box-front strong { font-size: 32px; }
-  .di-box-card p { font-size: 24px; }
+  .di-card-face p { font-size: 26px; } .di-card-back b { font-size: 24px; } .di-card-back span { font-size: 20px; }
   .di-out-a { font-size: 28px; }
   .di-out-b { font-size: 24px; }
   .di-ic.big a { width: 52px; height: 52px; }
