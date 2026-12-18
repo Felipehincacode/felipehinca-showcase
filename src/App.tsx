@@ -7,13 +7,15 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Index from "./pages/Index";
 import ZoomOut from "./zoom/ZoomOut";
+import Diario from "./diario/Diario";
 import NotFound from "./pages/NotFound";
 import Preloader from "./components/Preloader";
 
 const queryClient = new QueryClient();
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  // La intro de clic solo vive en la versión anterior (/v1)
+  const [isLoading, setIsLoading] = useState(() => window.location.pathname.startsWith("/v1"));
 
   const handlePreloaderComplete = () => {
     setIsLoading(false);
@@ -30,7 +32,8 @@ const App = () => {
               <Preloader key="preloader" onComplete={handlePreloaderComplete} />
             ) : (
               <Routes key="content">
-                <Route path="/" element={<ZoomOut />} />
+                <Route path="/" element={<Diario />} />
+                <Route path="/zoom" element={<ZoomOut />} />
                 <Route path="/v1" element={<Index />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
