@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, ReactNode } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence, useInView } from "framer-motion";
 import { M, hero, links, pins, skills, chapters, igCount, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
 import { Lamp, Camera, Cup, Pencil, Clip, FilmStrip, Sd } from "./objects";
+import { play, soundOn, setSound } from "./sound";
 import "./diario.css";
 
 type R = { k: string; t: string; g: string; c: string; p: string; d?: string };
@@ -115,6 +116,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
         initial={{ scale: 0.34, rotate: -6, y: 40 }}
         animate={far ? { scale: 0.34, rotate: -6, y: 40 } : { scale: 1, rotate: 0, y: 0 }}
         transition={{ duration: skip ? 0.6 : 3, ease }}
+        onAnimationComplete={() => !far && !skip && play("shutter")}
       >
         <Obj z={18} className="ob-lamp"><Lamp /></Obj>
         <Obj z={10} className="ob-camera"><Camera /></Obj>
@@ -133,7 +135,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
 
         <div className="di-hero-stage">
           <article className="di-hero-card paper">
-            <button className="di-hero-photo" onClick={() => open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence })} aria-label="Ver foto">
+            <button className="di-hero-photo" onClick={() => (play("photo"), open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence }))} aria-label="Ver foto">
               <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
               <span className="di-hero-caption">
                 <Hand delay={far ? 3.2 : 0.3}>Hola, soy</Hand>
@@ -156,7 +158,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
 function Pin({ p, scrollY }: { p: (typeof pins)[number]; scrollY: MotionValue<number> }) {
   const y = useTransform(scrollY, [0, 900], [0, -p.z * 3]);
   return (
-    <motion.a href={p.go} className="di-pin" style={{ left: p.x, top: p.y, y, ["--z" as string]: p.z / 10 }} initial={{ rotate: p.rot }} whileHover={{ rotate: 0, scale: 1.1, zIndex: 9 }}>
+    <motion.a href={p.go} onHoverStart={() => play("pin")} className="di-pin" style={{ left: p.x, top: p.y, y, ["--z" as string]: p.z / 10 }} initial={{ rotate: p.rot }} whileHover={{ rotate: 0, scale: 1.1, zIndex: 9 }}>
       <i className="di-thumbtack" />
       <img src={`${M}/${p.img}`} alt="" />
       <span>{p.t}</span>
@@ -260,17 +262,22 @@ function SaraEp({ i, t, id, open }: { i: number; t: string; id: string; open: (o
 
 function SkillsPage() {
   const [on, setOn] = useState(0);
-  const [hold, setHold] = useState(false);
+  const [touched, setTouched] = useState(false);
   useEffect(() => {
-    if (hold) return;
-    const t = setInterval(() => setOn((i) => (i + 1) % skills.length), 2600);
+    if (touched) return;
+    const t = setInterval(() => setOn((i) => (i + 1) % skills.length), 3500);
     return () => clearInterval(t);
-  }, [hold]);
+  }, [touched]);
+  const pick = (i: number, sound: "tick" | "select") => {
+    setTouched(true);
+    if (i !== on) play(sound);
+    setOn(i);
+  };
   const s = skills[on];
   return (
-    <div className="di-skp" onMouseLeave={() => setHold(false)}>
+    <div className="di-skp">
       {skills.map((x, i) => (
-        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onMouseEnter={() => (setOn(i), setHold(true))} onClick={() => (setOn(i), setHold(true))}>
+        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onMouseEnter={() => pick(i, "tick")} onClick={() => pick(i, "select")}>
           <i className="di-vf" />
           <div className="di-skill-top">
             <b>{x.n}</b>
@@ -425,7 +432,13 @@ function Book({ open }: { open: (o: Open) => void }) {
     return f + t * t * (3 - 2 * t);
   });
   const [cur, setCur] = useState(0);
-  useMotionValueEvent(pos, "change", (v) => setCur(Math.round(v)));
+  useMotionValueEvent(pos, "change", (v) => {
+    const c = Math.round(v);
+    setCur((p) => {
+      if (p !== c) play("page");
+      return c;
+    });
+  });
   const go = (i: number) => {
     const el = ref.current;
     if (!el || i < 0) return;
@@ -608,7 +621,7 @@ function Tools({ open }: { open: (o: Open) => void }) {
           <div className="di-desktop">
             <nav className="di-apps">
               {systems.map((x, k) => (
-                <button key={x.n} className={k === i ? "on" : ""} onClick={() => setI(k)} onMouseEnter={() => setI(k)}>
+                <button key={x.n} className={k === i ? "on" : ""} onClick={() => setI(k)} onMouseEnter={() => k !== i && (play("app"), setI(k))}>
                   <span className="di-appicon">{x.n.slice(0, 1)}</span>
                   <b>{x.n}</b>
                 </button>
@@ -694,7 +707,13 @@ function Outro() {
   const [ph, setPh] = useState(0); // 1 llega el carro · 2 cae la caja · 3 se abre · 4 la hoja gira
   useEffect(() => {
     if (!inView) return;
-    const ts = [setTimeout(() => setPh(1), 50), setTimeout(() => setPh(2), 1500), setTimeout(() => setPh(3), 3300), setTimeout(() => setPh(4), 4300)];
+    const ts = [
+      setTimeout(() => (setPh(1), play("car")), 50),
+      setTimeout(() => setPh(2), 1500),
+      setTimeout(() => (play("thud"), play("land")), 2250),
+      setTimeout(() => (setPh(3), play("lid")), 3300),
+      setTimeout(() => (setPh(4), play("page")), 4300),
+    ];
     return () => ts.forEach(clearTimeout);
   }, [inView]);
   const skip = () => setPh((p) => (p < 3 ? 3 : 4));
@@ -773,6 +792,27 @@ function Modal({ o, close }: { o: Open | null; close: () => void }) {
   );
 }
 
+function SoundToggle() {
+  const [on, setOn] = useState(soundOn());
+  return (
+    <button
+      className={`di-sound ${on ? "on" : ""}`}
+      onClick={() => {
+        setSound(!on);
+        setOn(!on);
+        if (!on) play("select");
+      }}
+      aria-label={on ? "Silenciar" : "Activar sonido"}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        {on ? <path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11" /> : <path d="M16 9l5 6M21 9l-5 6" />}
+      </svg>
+      <span className="di-hand">{on ? "sonido" : "sin sonido"}</span>
+    </button>
+  );
+}
+
 export default function Diario() {
   const first = useRef(!sessionStorage.getItem("di-intro"));
   const [far, setFar] = useState(first.current);
@@ -821,6 +861,7 @@ export default function Diario() {
         <a href="#inicio" className="di-hand di-logo">
           Pipe <em>te cuenta</em>
         </a>
+        <SoundToggle />
       </header>
       <Hero open={setOpen} far={far} skip={skip} />
       {mobile ? <Pages open={setOpen} /> : <Book open={setOpen} />}
