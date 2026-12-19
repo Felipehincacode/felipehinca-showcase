@@ -110,6 +110,14 @@ function Obj({ z, className, children }: { z: number; className: string; childre
 
 function Hero({ open, far, skip, shown, slow }: { open: (o: Open) => void; far: boolean; skip: boolean; shown: boolean; slow: boolean }) {
   const { scrollY } = useScroll();
+  // después de la entrada la hoja cae sobre el escritorio
+  const fell = useRef(shown);
+  useEffect(() => {
+    if (!shown || fell.current) return;
+    fell.current = true;
+    const t = setTimeout(() => play("land"), 1000);
+    return () => clearTimeout(t);
+  }, [shown]);
   return (
     <section className="di-hero" id="inicio">
       <motion.div
@@ -134,13 +142,18 @@ function Hero({ open, far, skip, shown, slow }: { open: (o: Open) => void; far: 
           ))}
         </div>
 
-        <div className="di-hero-stage">
+        <motion.div
+          className="di-hero-stage"
+          initial={shown ? false : { y: "-135vh", rotate: -9 }}
+          animate={shown ? { y: ["-135vh", "0vh", "-1.6vh", "0vh"], rotate: [-9, 1.2, -0.4, 0] } : { y: "-135vh", rotate: -9 }}
+          transition={shown ? { delay: 0.3, duration: 0.95, times: [0, 0.74, 0.87, 1], ease: ["easeIn", "easeOut", "easeIn"] } : { duration: 0 }}
+        >
           <article className="di-hero-card paper">
             <button className="di-hero-photo" onClick={() => (play("photo"), open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence }))} aria-label="Ver foto">
               <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
               <span className="di-hero-caption" key={String(shown)}>
-                <Hand delay={slow ? 2.4 : 0.3}>Hola, soy</Hand>
-                <Hand as="h1" delay={slow ? 2.8 : 0.7}>{hero.name}</Hand>
+                <Hand delay={slow ? 1.35 : 0.3}>Hola, soy</Hand>
+                <Hand as="h1" delay={slow ? 1.75 : 0.7}>{hero.name}</Hand>
               </span>
             </button>
             <div className="di-hero-text">
@@ -149,7 +162,7 @@ function Hero({ open, far, skip, shown, slow }: { open: (o: Open) => void; far: 
               <Contact />
             </div>
           </article>
-        </div>
+        </motion.div>
       </motion.div>
       <p className="di-scroll di-hand">baja despacio ↓</p>
     </section>
@@ -967,7 +980,7 @@ export default function Diario() {
   // primera visita de la sesión: montaje de entrada; en escritorio además la cámara baja al escritorio
   const first = useRef(!sessionStorage.getItem("di-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [intro, setIntro] = useState(first.current);
-  const [far, setFar] = useState(first.current && !matchMedia("(max-width: 860px)").matches);
+  const [far, setFar] = useState(false);
   const [skip, setSkip] = useState(false);
   const [shown, setShown] = useState(!first.current);
   const [open, setOpen] = useState<Open | null>(null);
@@ -1023,7 +1036,7 @@ export default function Diario() {
         <span />
         <SoundToggle />
       </header>
-      <Hero open={setOpen} far={far} skip={skip} shown={shown} slow={first.current && !mobile && !skip} />
+      <Hero open={setOpen} far={far} skip={skip} shown={shown} slow={first.current && !skip} />
       {mobile ? <Pages open={setOpen} /> : <Book open={setOpen} />}
       <Tools open={setOpen} />
       <Outro />
