@@ -704,3 +704,42 @@
 .di-shots .di-dl .dl-card img { width: 40px; height: 52px; }
 .di-shots .di-dl .dl-browser img { width: 100%; height: auto; aspect-ratio: 3/4; }
 .di-shots .di-dl .dl-grid img { width: 100%; height: auto; aspect-ratio: 3/4; }
+
+/* ================= escena final como un chiste ================= */
+.di-outro { overflow: hidden; padding: 120px 20px 80px; }
+.di-outro-stage { position: relative; width: 100%; min-height: 520px; display: grid; place-items: center; }
+.di-outro .di-car { position: absolute; left: 50%; top: 40%; width: 260px; margin-left: -130px; z-index: 6; bottom: auto; }
+.di-outro-video { width: min(860px, 92vw); aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: #000; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.di-outro-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.di-cracks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+.di-outro.ph6 .di-cracks { opacity: 0.35; transition: opacity 1.2s; }
+.di-flash { position: absolute; inset: 0; z-index: 25; background: #fff; pointer-events: none; }
+.di-skip { position: absolute; right: 22px; bottom: 22px; z-index: 30; border: 0; background: rgba(255,255,255,.12); color: var(--cream); font: 700 13px var(--hand); padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+.di-tara { position: absolute; top: 4%; left: 50%; margin-left: 150px; z-index: 8; font: 800 34px var(--hand); color: var(--c-aqua); text-shadow: 0 2px 10px rgba(0,0,0,.4); transform-origin: left center; }
+.di-outro .di-stage-box { position: relative; }
+.di-card-back b { font: 800 26px/1.1 var(--hand) !important; color: var(--c-navy); }
+.di-card-back span { font: 600 18px/1.3 var(--hand) !important; color: #3b4256; }
+.di-card-face p { font: 800 30px/1.1 var(--hand) !important; color: var(--c-navy); }
+@media (max-width: 860px) { .di-outro-stage { min-height: 440px; } .di-tara { margin-left: 70px; font-size: 26px; } }
+
+/* ================= del computador al mundo real ================= */
+.di-tools-sec { position: relative; z-index: 2; height: 260vh; padding: 0 !important; display: block !important; }
+.di-tools-stick { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 30px 20px 10px; overflow: hidden; }
+.di-tools-stick .di-boot, .di-tools-stick .di-desktop2 { min-height: min(600px, 60vh); }
+.di-handoff { position: absolute; inset: 0; z-index: 40; opacity: 0; pointer-events: none; background: #000; }
+.di-handoff.on { opacity: 1; pointer-events: auto; }
+.di-handoff img, .di-handoff video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.di-hand .di-top, html.di-still .di-top { opacity: 0; pointer-events: none; }
+html.di-still .di-skip, html.di-still .di-handoff { display: none; }
+
+/* ================= escenario cinematográfico (foto generada) ================= */
+.di-scene { position: absolute; inset: -70% -60%; z-index: 0; background: url("/media/tex/deskscene.jpg") center / cover no-repeat; filter: saturate(0.95) contrast(1.05); }
+.di-beam { position: absolute; inset: -70% -60%; z-index: 1; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 30% 28% at 31% 27%, rgba(255, 214, 150, 0.32), transparent 70%), linear-gradient(128deg, rgba(255, 210, 150, 0.16) 0%, transparent 38%);
+  animation: di-breathe 7s ease-in-out infinite; }
+@keyframes di-breathe { 50% { opacity: 0.78; } }
+.di-hero .di-hero-card { box-shadow: 0 2px 2px rgba(0,0,0,.3), 0 40px 70px -24px rgba(0,0,0,.85) !important; }
+.di-hero-photo img { filter: contrast(1.04) saturate(0.95); }
+/* halation suave en los blancos */
+.di-hero-photo, .di-pin { box-shadow: 0 0 22px rgba(255, 200, 150, 0.12), 0 4px 8px -4px rgba(0,0,0,.5) !important; }
+@media (max-width: 860px), (pointer: coarse) { .di-scene { inset: 0; } .di-beam { display: none; } }

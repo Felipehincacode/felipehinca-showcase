@@ -1,7 +1,7 @@
 // Sonidos hechos con Earshot. Suenan bajito y solo si el sonido está encendido.
-const names = ["tick", "select", "page", "shutter", "photo", "app", "pin", "car", "land", "thud", "lid"] as const;
+const names = ["tick", "select", "page", "shutter", "photo", "app", "pin", "car", "land", "thud", "lid", "crash", "scream", "rush"] as const;
 export type Sfx = (typeof names)[number];
-const vol: Partial<Record<Sfx, number>> = { tick: 0.35, select: 0.5, page: 0.7, pin: 0.5, app: 0.5, car: 0.6, land: 0.8, thud: 0.6, lid: 0.6, shutter: 0.8, photo: 0.7 };
+const vol: Partial<Record<Sfx, number>> = { tick: 0.35, select: 0.5, page: 0.7, pin: 0.5, app: 0.5, car: 0.6, land: 0.8, thud: 0.6, lid: 0.6, shutter: 0.8, photo: 0.7, crash: 0.9, scream: 0.7, rush: 0.6 };
 const cache = new Map<Sfx, HTMLAudioElement>();
 let on = typeof localStorage === "undefined" || localStorage.getItem("di-sound") !== "off";
 let last = 0;

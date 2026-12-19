@@ -118,15 +118,8 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
         transition={{ duration: skip ? 0.6 : 3, ease }}
         onAnimationComplete={() => !far && !skip && play("shutter")}
       >
-        <Obj z={18} className="ob-lamp"><Lamp /></Obj>
-        <Obj z={10} className="ob-camera"><Camera /></Obj>
-        <Obj z={6} className="ob-cup"><Cup /></Obj>
-        <Obj z={2} className="ob-pencil"><Pencil /></Obj>
-        <Obj z={1} className="ob-clip"><Clip /></Obj>
-        <Obj z={3} className="ob-filmstrip"><FilmStrip imgs={["ig/t/30.jpg", "ig/t/14.jpg", "ig/t/05.jpg"]} /></Obj>
-        <Obj z={1} className="ob-sd"><Sd /></Obj>
-        <Obj z={2} className="ob-note"><span className="di-hand">luz · historia · corte</span></Obj>
-
+        <div className="di-scene" aria-hidden />
+        <div className="di-beam" aria-hidden />
         <div className="di-pins">
           {pins.map((p) => (
             <Pin key={p.t} p={p} scrollY={scrollY} />
@@ -706,23 +699,58 @@ function Apple() {
   );
 }
 
+// ?still=1 deja la escena congelada en el cuadro exacto donde arranca el video (para capturarlo)
+const STILL = typeof location !== "undefined" && new URLSearchParams(location.search).has("still");
+
 function Tools({ open }: { open: (o: Open) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const sec = useRef<HTMLElement>(null);
+  const vid = useRef<HTMLVideoElement>(null);
   const seen = useInView(ref, { amount: 0.4, once: true });
-  const [boot, setBoot] = useState<"off" | "logo" | "desk">("off");
+  const [boot, setBoot] = useState<"off" | "logo" | "desk">(STILL ? "desk" : "off");
   const [app, setApp] = useState<number | null>(null);
+  const [hand, setHand] = useState(false); // la cámara sale del computador al mundo real
   useEffect(() => {
-    if (!seen) return;
+    if (!seen || STILL) return;
     const ts = [setTimeout(() => setBoot("logo"), 300), setTimeout(() => (setBoot("desk"), play("select")), 2400), setTimeout(() => (setApp(0), play("app")), 3200)];
     return () => ts.forEach(clearTimeout);
   }, [seen]);
+  const { scrollYProgress } = useScroll({ target: sec, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (STILL) return;
+    if (p > 0.42 && !hand) {
+      setBoot("desk");
+      setApp(null);
+      setHand(true);
+    } else if (p < 0.2 && hand) setHand(false);
+  });
+  useEffect(() => {
+    document.documentElement.classList.toggle("di-hand", hand);
+    const v = vid.current;
+    if (!v) return;
+    if (hand) {
+      v.currentTime = 0;
+      v.muted = !soundOn();
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    } else v.pause();
+  }, [hand]);
+  useEffect(() => {
+    if (!STILL) return;
+    const t = setTimeout(() => sec.current && scrollTo({ top: sec.current.offsetTop + 2, behavior: "instant" as ScrollBehavior }), 300);
+    document.documentElement.classList.add("di-still");
+    return () => clearTimeout(t);
+  }, []);
   const s = app === null ? null : systems[app];
   const launch = (k: number) => {
     play("app");
     setApp(k);
   };
   return (
-    <section className="di-sec di-tools-sec" id="herramientas">
+    <section ref={sec} className={`di-tools-sec ${hand ? "hand" : ""}`} id="herramientas">
+      <div className="di-tools-stick">
       <div className="di-tools-head">
         <h2 className="di-h2 on-dark">Mis herramientas</h2>
         <p>Para mí no basta con contar una buena historia. Me importan los flujos de trabajo y ser óptimo para sostener estándares de calidad. Por eso construí estas herramientas.</p>
@@ -816,6 +844,11 @@ function Tools({ open }: { open: (o: Open) => void }) {
         <div className="di-pc-chin" />
         <div className="di-pc-stand" />
       </div>
+      <div className={`di-handoff ${hand ? "on" : ""}`} aria-hidden={!hand}>
+        <img src={`${M}/v/handoff.jpg`} alt="" />
+        <video ref={vid} src={`${M}/v/handoff.mp4`} playsInline preload="auto" />
+      </div>
+      </div>
     </section>
   );
 }
@@ -842,61 +875,117 @@ function Car() {
   );
 }
 
+// vidrio roto: líneas que salen del golpe y anillos que las cruzan
+function Cracks() {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const cx = 500, cy = 290, n = 15;
+  const ang = Array.from({ length: n }, (_, i) => (i / n) * Math.PI * 2 + rnd() * 0.3);
+  const pt = (a: number, r: number) => `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r * 0.8).toFixed(1)}`;
+  const rays = ang.map((a) => {
+    const pts = [0, 90, 200, 330, 520, 760].map((r, k) => pt(a + (k ? (rnd() - 0.5) * 0.12 : 0), r + rnd() * 30));
+    return `M${pts.join(" L")}`;
+  });
+  const rings = [55, 130, 240].map((r) => `M${ang.map((a) => pt(a, r + rnd() * 25)).join(" L")} Z`);
+  return (
+    <svg className="di-cracks" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {[...rays, ...rings].map((d, i) => (
+          <motion.path key={i} d={d} stroke="rgba(255,255,255,.85)" strokeWidth={i < n ? 1.6 : 1} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.18 + (i % 4) * 0.04, ease: "easeOut" }} />
+        ))}
+        <circle cx={cx} cy={cy} r="16" fill="rgba(255,255,255,.35)" />
+      </g>
+    </svg>
+  );
+}
+
 function Outro() {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { amount: 0.45, once: true });
-  const [ph, setPh] = useState(0); // 1 llega el carro · 2 cae la caja · 3 se abre · 4 la hoja gira
+  const vid = useRef<HTMLVideoElement>(null);
+  const inView = useInView(ref, { amount: 0.55, once: true });
+  // 1 el carro se acerca · 2 choca · 3 a través del vidrio: el video · 4 cae la caja · 5 sale la hoja con el viento · 6 tará
+  const [ph, setPh] = useState(0);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const at = (ms: number, f: () => void) => timers.current.push(setTimeout(f, ms));
   useEffect(() => {
     if (!inView) return;
-    const ts = [
-      setTimeout(() => (setPh(1), play("car")), 50),
-      setTimeout(() => setPh(2), 1500),
-      setTimeout(() => (play("thud"), play("land")), 2250),
-      setTimeout(() => (setPh(3), play("lid")), 3300),
-      setTimeout(() => (setPh(4), play("page")), 4300),
-    ];
-    return () => ts.forEach(clearTimeout);
+    at(100, () => (setPh(1), play("rush")));
+    at(1450, () => (setPh(2), play("crash")));
+    at(1650, () => play("scream"));
+    at(3100, () => setPh(3)); // un silencio incómodo antes
+    at(11000, () => setPh((p) => (p < 4 ? 4 : p))); // por si el video no termina
+    return () => timers.current.forEach(clearTimeout);
   }, [inView]);
-  const skip = () => setPh((p) => (p < 3 ? 3 : 4));
+  useEffect(() => {
+    if (ph === 3 && vid.current) {
+      const v = vid.current;
+      v.muted = !soundOn();
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => setPh(4));
+      });
+    }
+    if (ph === 4) {
+      play("thud");
+      at(250, () => play("land"));
+      at(1000, () => (setPh(5), play("lid")));
+    }
+    if (ph === 5) at(1500, () => (setPh(6), play("page")));
+  }, [ph]);
+  const skip = () => setPh(6);
   return (
-    <section ref={ref} className="di-outro" id="contacto">
-      <div className={`di-stage-box ph${ph}`}>
-        <motion.div className="di-car" initial={{ x: "-75vw" }} animate={ph >= 1 ? { x: ph >= 2 ? "80vw" : "-6vw" } : { x: "-75vw" }} transition={ph >= 2 ? { duration: 1.1, ease: "easeIn", delay: 0.15 } : { duration: 1.1, ease: [0.2, 0.8, 0.3, 1] }}>
-          <Car />
-        </motion.div>
-        <motion.div
-          className="di-box"
-          role="button"
-          tabIndex={0}
-          aria-label="Abrir la caja"
-          onClick={skip}
-          onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && skip()}
-          initial={{ x: "-75vw", y: -150, rotate: -6 }}
-          animate={
-            ph === 0 ? { x: "-75vw", y: -150, rotate: -6 } : ph === 1 ? { x: "-6vw", y: -150, rotate: -6 } : { x: 0, y: [-150, -320, 0, -34, 0, -8, 0], rotate: [-6, 14, 0, -3, 0, 0, 0] }
-          }
-          transition={ph === 1 ? { duration: 1.1, ease: [0.2, 0.8, 0.3, 1] } : { duration: 1.2, times: [0, 0.3, 0.62, 0.74, 0.86, 0.94, 1], ease: "easeOut" }}
-        >
-          <span className="di-box-back" />
-          <motion.div className="di-box-card" initial={false} animate={ph >= 3 ? { y: -250 } : { y: 0 }} transition={{ type: "spring", stiffness: 90, damping: 14 }}>
-            <motion.div className="di-card3d" animate={{ rotateY: ph >= 4 ? 180 : 0 }} transition={{ duration: 0.8, ease }}>
-              <div className="di-card-face paper">
-                <p>Pienso fuera de la caja.</p>
-              </div>
-              <div className="di-card-face di-card-back paper">
-                <b className="di-hand">Es mi principal fortaleza.</b>
-                <span className="di-hand">Cuéntame de tu proyecto y te cuento qué puedo sumarle a tu mirada.</span>
-              </div>
-            </motion.div>
+    <section ref={ref} className={`di-outro ph${ph}`} id="contacto">
+      <motion.div className="di-outro-stage" animate={ph === 2 ? { x: [0, -14, 12, -8, 6, -3, 0], y: [0, 8, -10, 6, -4, 2, 0] } : {}} transition={{ duration: 0.45 }}>
+        {(ph === 1 || ph === 2) && (
+          <motion.div className="di-car" initial={{ scale: 0.06, y: -40, opacity: 0.4, filter: "blur(2px)" }} animate={ph === 1 ? { scale: 3.6, y: 60, opacity: 1, filter: "blur(0px)" } : { scale: 3.6, y: 900, rotate: 14 }} transition={ph === 1 ? { duration: 1.35, ease: [0.7, 0, 1, 0.6] } : { duration: 0.9, delay: 0.7, ease: "easeIn" }}>
+            <Car />
           </motion.div>
-          <span className="di-box-lid" />
-          <span className="di-box-front">
-            <small>Mi nombre es</small>
-            <strong>Felipe Hincapié</strong>
-          </span>
-        </motion.div>
-      </div>
-      <motion.div className="di-out-contact" initial={{ opacity: 0, y: 20 }} animate={ph >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: 0.7 }}>
+        )}
+        <AnimatePresence>
+          {ph === 3 && (
+            <motion.div className="di-outro-video" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
+              <video ref={vid} src={`${M}/v/outro.mp4`} playsInline preload="auto" onEnded={() => setPh(4)} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {ph >= 4 && (
+          <div className="di-stage-box">
+            <motion.div className="di-box" initial={{ y: -700, rotate: -18 }} animate={{ y: [-700, 0, -46, 0, -10, 0], rotate: [-18, 4, -2, 0, 0, 0] }} transition={{ duration: 1, times: [0, 0.45, 0.62, 0.78, 0.9, 1], ease: "easeIn" }} onClick={skip}>
+              <span className="di-box-back" />
+              <motion.div
+                className="di-box-card"
+                initial={false}
+                animate={ph >= 5 ? { y: [-0, -320, -260], x: [0, 60, -10], rotate: [0, 14, -4] } : { y: 0 }}
+                transition={{ duration: 1.3, ease: "easeOut" }}
+              >
+                <motion.div className="di-card3d" animate={ph >= 5 && ph < 6 ? { rotateZ: [0, 6, -5, 4, 0] } : { rotateY: ph >= 6 ? 180 : 0 }} transition={ph >= 6 ? { duration: 0.8, ease } : { duration: 1.4, ease: "easeInOut" }}>
+                  <div className="di-card-face paper">
+                    <p>Pienso fuera de la caja.</p>
+                  </div>
+                  <div className="di-card-face di-card-back paper">
+                    <b>Es mi principal fortaleza.</b>
+                    <span>Cuéntame de tu proyecto y te cuento qué puedo sumarle a tu mirada.</span>
+                  </div>
+                </motion.div>
+              </motion.div>
+              <span className="di-box-lid" />
+              <span className="di-box-front">
+                <small>Mi nombre es</small>
+                <strong>Felipe Hincapié</strong>
+              </span>
+            </motion.div>
+          </div>
+        )}
+        {ph === 6 && <motion.span className="di-tara" initial={{ scale: 0, opacity: 0 }} animate={{ scale: [0, 1.3, 1], opacity: 1 }} transition={{ duration: 0.5 }}>¡tará!</motion.span>}
+      </motion.div>
+      {ph >= 2 && <Cracks />}
+      {ph === 2 && <motion.i className="di-flash" initial={{ opacity: 0.95 }} animate={{ opacity: 0 }} transition={{ duration: 0.35 }} />}
+      {ph >= 1 && ph < 6 && (
+        <button className="di-skip" onClick={skip}>
+          saltar →
+        </button>
+      )}
+      <motion.div className="di-out-contact" initial={{ opacity: 0, y: 20 }} animate={ph >= 6 ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} transition={{ delay: 0.9 }}>
         <Contact big />
       </motion.div>
     </section>
@@ -956,7 +1045,7 @@ function SoundToggle() {
 
 export default function Diario() {
   // en celular no hay bajada de cámara: entra directo a la hoja
-  const first = useRef(!sessionStorage.getItem("di-intro") && !matchMedia("(max-width: 860px)").matches);
+  const first = useRef(!STILL && !sessionStorage.getItem("di-intro") && !matchMedia("(max-width: 860px)").matches);
   const [far, setFar] = useState(first.current);
   const [skip, setSkip] = useState(false);
   const [open, setOpen] = useState<Open | null>(null);
@@ -1009,9 +1098,7 @@ export default function Diario() {
       </svg>
       <Desk />
       <header className="di-top">
-        <a href="#inicio" className="di-hand di-logo">
-          Pipe <em>te cuenta</em>
-        </a>
+        <span />
         <SoundToggle />
       </header>
       <Hero open={setOpen} far={far} skip={skip} />
