@@ -567,17 +567,20 @@ function Sheet({ k, n, pos, front, back }: { k: number; n: number; pos: MotionVa
   const z = useTransform(t, (v) => (v <= 0 ? n - k + 3 : v >= 1 ? k + 3 : 2 * n + 6));
   const curlF = useTransform(t, [0, 0.5], [0, 0.55]);
   const curlB = useTransform(t, [0.5, 1], [0.55, 0]);
+  // el reverso no se oculta solo con backface-visibility: las tarjetas giradas lo atraviesan en Chrome
+  const frontVis = useTransform(t, (v) => (v < 0.5 ? "visible" : "hidden"));
+  const backVis = useTransform(t, (v) => (v >= 0.5 ? "visible" : "hidden"));
   return (
     <motion.div className="di-sheet" style={{ rotateY, zIndex: z }}>
-      <div className="di-face di-face-r di-front">
+      <motion.div className="di-face di-face-r di-front" style={{ visibility: frontVis }}>
         <div className="di-pagemedia">{front}</div>
         <span className="di-folio">{2 * k + 2}</span>
         <motion.i className="di-curl" style={{ opacity: curlF }} />
-      </div>
-      <div className="di-face di-face-l di-back">
+      </motion.div>
+      <motion.div className="di-face di-face-l di-back" style={{ visibility: backVis }}>
         {back}
         <motion.i className="di-curl" style={{ opacity: curlB }} />
-      </div>
+      </motion.div>
     </motion.div>
   );
 }

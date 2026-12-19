@@ -222,7 +222,7 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
       // Precargar imágenes críticas
       const imagePromises = [
-        "/lovable-uploads/8535bbb6-e6a8-4ec6-b0d3-aeee6c93c655.png",
+        "/media/v1/8535bbb6-e6a8-4ec6-b0d3-aeee6c93c655.png",
         "/favicon.ico"
       ].map(src => {
         return new Promise((resolve) => {
