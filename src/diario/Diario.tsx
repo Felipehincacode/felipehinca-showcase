@@ -600,14 +600,33 @@ function Pages({ open }: { open: (o: Open) => void }) {
 
 /* ---------- 5. mis herramientas, en la pantalla de mi computador ---------- */
 function MenuMock() {
+  const th = ["ig/t/08.jpg", "ig/t/20.jpg", "ig/t/03.jpg", "ig/t/30.jpg", "ig/t/14.jpg", "ig/t/05.jpg"];
   return (
-    <div className="di-menumock">
-      <div className="di-mm-card">
-        <p>pin.it/3xK9…</p>
-        <div className="di-mm-prog">
-          <motion.i initial={{ width: "8%" }} animate={{ width: "92%" }} transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 0.8 }} />
+    <div className="di-dl">
+      <div className="dl-browser">
+        <div className="dl-url">pinterest.com/pin/…</div>
+        <img src={`${M}/${th[0]}`} alt="" />
+        <span className="dl-copy">Copiar enlace</span>
+        <i className="dl-cursor" />
+      </div>
+      <div className="dl-card">
+        <img src={`${M}/${th[0]}`} alt="" />
+        <div>
+          <b>Descargando…</b>
+          <span className="dl-bar">
+            <i />
+          </span>
         </div>
-        <small>Auto ● descargando a Referencias/</small>
+      </div>
+      <img className="dl-fly" src={`${M}/${th[0]}`} alt="" />
+      <div className="dl-folder">
+        <b>Referencias/</b>
+        <div className="dl-grid">
+          {th.slice(1).map((t) => (
+            <img key={t} src={`${M}/${t}`} alt="" />
+          ))}
+          <img className="dl-new" src={`${M}/${th[0]}`} alt="" />
+        </div>
       </div>
     </div>
   );
@@ -621,7 +640,7 @@ function PipeAnim() {
         <span>video.mov</span>
       </div>
       <div className="pa-machine">
-        <b>pipe</b>
+        <b>Cortes</b>
         <i />
       </div>
       <div className="pa-out">
@@ -658,75 +677,141 @@ function NotifAnim() {
   );
 }
 
+function AppIcon({ n }: { n: string }) {
+  const g: Record<string, [string, ReactNode]> = {
+    Cortes: ["linear-gradient(160deg,#4f7cf0,#2f5bd3)", <path d="M6 6l12 12M6 18L18 6M3.5 6a2.5 2.5 0 105 0 2.5 2.5 0 00-5 0zm0 12a2.5 2.5 0 105 0 2.5 2.5 0 00-5 0z" />],
+    Gargantua: ["linear-gradient(160deg,#2b3a66,#1c2847)", <><circle cx="12" cy="12" r="3.6" /><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-20 12 12)" /></>],
+    "Feed Simulator": ["linear-gradient(160deg,#7fd3e0,#4fb3c8)", <path d="M4 4h4.5v4.5H4zM9.75 4h4.5v4.5h-4.5zM15.5 4H20v4.5h-4.5zM4 9.75h4.5v4.5H4zM9.75 9.75h4.5v4.5h-4.5zM15.5 9.75H20v4.5h-4.5zM4 15.5h4.5V20H4zM9.75 15.5h4.5V20h-4.5zM15.5 15.5H20V20h-4.5z" />],
+    Descargador: ["linear-gradient(160deg,#ffffff,#dfe7f5)", <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />],
+    "Looper 24": ["linear-gradient(160deg,#30343f,#14161c)", <path d="M3 12h2l2-5 3 10 3-12 3 9 2-2h3" />],
+  };
+  const [bg, p] = g[n] ?? ["#ccc", null];
+  const dark = n !== "Descargador";
+  return (
+    <span className="di-appicon2" style={{ background: bg }}>
+      <svg viewBox="0 0 24 24" fill="none" stroke={dark ? "#fff" : "#2f5bd3"} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {p}
+      </svg>
+    </span>
+  );
+}
+
+function Apple() {
+  // una manzana sencilla, de las nuestras
+  return (
+    <svg viewBox="0 0 40 48" className="di-boot-apple" aria-hidden>
+      <path d="M20 13c-3-3.5-12-4-14 5-2 9 4 24 9 24 2.2 0 3-1.3 5-1.3S22.8 42 25 42c5 0 11-15 9-24-2-9-11-8.5-14-5z" fill="#fff" />
+      <path d="M20 12c0-5 3-8 7-9-1 4-3 7-7 9z" fill="#fff" />
+    </svg>
+  );
+}
+
 function Tools({ open }: { open: (o: Open) => void }) {
-  const [i, setI] = useState(0);
-  const s = systems[i];
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { amount: 0.4, once: true });
+  const [boot, setBoot] = useState<"off" | "logo" | "desk">("off");
+  const [app, setApp] = useState<number | null>(null);
+  useEffect(() => {
+    if (!seen) return;
+    const ts = [setTimeout(() => setBoot("logo"), 300), setTimeout(() => (setBoot("desk"), play("select")), 2400), setTimeout(() => (setApp(0), play("app")), 3200)];
+    return () => ts.forEach(clearTimeout);
+  }, [seen]);
+  const s = app === null ? null : systems[app];
+  const launch = (k: number) => {
+    play("app");
+    setApp(k);
+  };
   return (
     <section className="di-sec di-tools-sec" id="herramientas">
       <div className="di-tools-head">
         <h2 className="di-h2 on-dark">Mis herramientas</h2>
         <p>Para mí no basta con contar una buena historia. Me importan los flujos de trabajo y ser óptimo para sostener estándares de calidad. Por eso construí estas herramientas.</p>
       </div>
-      <div className="di-pc">
-        <div className="di-screen">
-          <div className="di-menubar">
-            <b></b>
-            <span>Pipe te cuenta</span>
-            <i>{s.n}</i>
-          </div>
-          <div className="di-desktop">
-            <nav className="di-apps">
-              {systems.map((x, k) => (
-                <button key={x.n} className={k === i ? "on" : ""} onClick={() => setI(k)} onMouseEnter={() => k !== i && (play("app"), setI(k))}>
-                  <span className="di-appicon">{x.n.slice(0, 1)}</span>
-                  <b>{x.n}</b>
-                </button>
-              ))}
-            </nav>
-            <AnimatePresence mode="wait">
-              <motion.article key={s.n} className="di-window" initial={{ opacity: 0, scale: 0.94, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.28, ease }}>
-                <div className="di-win-bar">
-                  <i />
-                  <i />
-                  <i />
-                  <span>README.md · {s.n}</span>
+      <div className="di-pc" ref={ref}>
+        <div className={`di-screen boot-${boot}`}>
+          <AnimatePresence mode="wait">
+            {boot !== "desk" ? (
+              <motion.div key="boot" className="di-boot" exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+                {boot === "logo" && (
+                  <motion.div className="di-boot-in" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
+                    <Apple />
+                    <span className="di-boot-bar">
+                      <i />
+                    </span>
+                  </motion.div>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div key="desk" className="di-desktop2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+                <div className="di-menubar">
+                  <b></b>
+                  <span>Pipe te cuenta</span>
+                  <i>{s ? s.n : "Escritorio"}</i>
                 </div>
-                <div className="di-win-body">
-                  <header>
-                    <h3>{s.n}</h3>
-                    <Hand className="di-readme-tag">{s.tag}</Hand>
-                  </header>
-                  <div className="di-shots">
-                    {s.anim === "pipe" && <PipeAnim />}
-                    {s.anim === "notif" && <NotifAnim />}
-                    {s.anim === "dl" && <MenuMock />}
-                    {s.imgs.map((img) => (
-                      <button key={img} onClick={() => open({ kind: "img", src: `${M}/tools/${img}`, t: s.n, text: s.why })}>
-                        <img src={`${M}/tools/${img}`} alt="" loading="lazy" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="di-readme-body">
-                    <div>
-                      <h4>Para qué me sirve</h4>
-                      <p>{s.why}</p>
-                    </div>
-                    <div>
-                      <h4>Cómo funciona</h4>
-                      <ol>
-                        {s.steps.map((x) => (
-                          <li key={x}>{x}</li>
-                        ))}
-                      </ol>
-                      <p className="di-made">
-                        <b>Hecho con</b> {s.made}
-                      </p>
-                    </div>
-                  </div>
+                <div className="di-icons">
+                  {systems.map((x, k) => (
+                    <motion.button key={x.n} className="di-iconbtn" onClick={() => launch(k)} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + k * 0.08 }} whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }}>
+                      <AppIcon n={x.n} />
+                      <span>{x.n}</span>
+                    </motion.button>
+                  ))}
                 </div>
-              </motion.article>
-            </AnimatePresence>
-          </div>
+                <AnimatePresence>
+                  {s && (
+                    <motion.article
+                      key={s.n}
+                      className="di-window"
+                      initial={{ opacity: 0, scale: 0.3, x: -220 + (app ?? 0) * 0, y: -120 }}
+                      animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.4, y: 80 }}
+                      transition={{ type: "spring", stiffness: 160, damping: 20 }}
+                    >
+                      <div className="di-win-bar">
+                        <button className="di-win-close" onClick={() => setApp(null)} aria-label="Cerrar" />
+                        <i />
+                        <i />
+                        <span>{s.n}</span>
+                      </div>
+                      <div className="di-win-body">
+                        <header>
+                          <AppIcon n={s.n} />
+                          <h3>{s.n}</h3>
+                          <span className="di-readme-tag">{s.tag}</span>
+                        </header>
+                        <div className="di-shots">
+                          {s.anim === "pipe" && <PipeAnim />}
+                          {s.anim === "notif" && <NotifAnim />}
+                          {s.anim === "dl" && <MenuMock />}
+                          {s.imgs.map((img) => (
+                            <button key={img} onClick={() => open({ kind: "img", src: `${M}/tools/${img}`, t: s.n, text: s.why })}>
+                              <img src={`${M}/tools/${img}`} alt="" loading="lazy" />
+                            </button>
+                          ))}
+                        </div>
+                        <div className="di-readme-body">
+                          <div>
+                            <h4>Para qué me sirve</h4>
+                            <p>{s.why}</p>
+                          </div>
+                          <div>
+                            <h4>Cómo funciona</h4>
+                            <ol>
+                              {s.steps.map((x) => (
+                                <li key={x}>{x}</li>
+                              ))}
+                            </ol>
+                            <p className="di-made">
+                              <b>Hecho con</b> {s.made}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.article>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <div className="di-pc-chin" />
         <div className="di-pc-stand" />

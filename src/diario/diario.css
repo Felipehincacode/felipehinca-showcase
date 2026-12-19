@@ -635,3 +635,72 @@
 @media (max-width: 860px) { .di-scatter { zoom: 1 !important; } .di-scatter .di-arc-card span { font-size: 10px; } }
 .di-brand { position: relative; z-index: 30; margin-top: 4px; }
 .di-col:has(.di-brand) .di-scatter { max-width: 430px; }
+
+/* ================= el Mac se prende ================= */
+.di-screen { position: relative; }
+.di-boot, .di-desktop2 { position: relative; min-height: 600px; border-radius: 8px; overflow: hidden; }
+.di-boot { background: #050506; display: grid; place-items: center; }
+.di-screen.boot-off .di-boot { background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 50%), #050506; }
+.di-boot-in { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.di-boot-apple { width: 54px; }
+.di-boot-bar { width: 170px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.22); overflow: hidden; }
+.di-boot-bar i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; animation: di-bootbar 1.6s ease-in-out forwards; }
+@keyframes di-bootbar { to { width: 100%; } }
+.di-desktop2 { background: radial-gradient(ellipse at 20% 0%, #4f8fe0, transparent 60%), radial-gradient(ellipse at 90% 100%, #4fb3c8, transparent 55%), #1c2847; }
+.di-desktop2 .di-menubar { border-radius: 0; background: rgba(15, 22, 40, 0.55); }
+.di-icons { position: absolute; top: 46px; right: 22px; display: grid; gap: 14px; }
+.di-iconbtn { display: flex; flex-direction: column; align-items: center; gap: 5px; border: 0; background: none; cursor: pointer; width: 92px; color: #fff; }
+.di-iconbtn span { font: 600 12px var(--hand); text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.di-appicon2 { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.15); }
+.di-appicon2 svg { width: 30px; height: 30px; }
+.di-desktop2 .di-window { position: absolute; left: 22px; top: 46px; right: 140px; bottom: 18px; overflow: auto; transform-origin: 85% 10%; }
+.di-win-close { width: 11px; height: 11px; border-radius: 50%; background: #e0605a; border: 0; padding: 0; cursor: pointer; }
+.di-win-bar i:nth-of-type(1) { background: #e6b84a; }
+.di-win-bar i:nth-of-type(2) { background: #62c454; }
+.di-win-body header { align-items: center !important; }
+.di-win-body header .di-appicon2 { width: 40px; height: 40px; border-radius: 10px; }
+.di-win-body header .di-appicon2 svg { width: 22px; height: 22px; }
+.di-win-body h3 { font: 800 34px/1 var(--hand) !important; color: var(--c-navy); }
+.di-readme-tag { font: 700 16px var(--hand) !important; color: var(--c-cobalt) !important; }
+.di-readme-body p, .di-readme-body ol { font-family: var(--hand) !important; }
+.di-readme-body ol { font-size: 15px !important; font-weight: 600; }
+
+/* descargador: copiar enlace → baja → cae en la carpeta */
+.di-dl { position: relative; height: 240px; border-radius: 10px; overflow: hidden; background: #1d2230; }
+.dl-browser { position: absolute; left: 18px; top: 18px; width: 170px; padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.4); animation: dl-b 6s ease-in-out infinite; }
+.dl-url { font: 600 10px var(--hand); color: #667; background: #eef1f6; border-radius: 6px; padding: 3px 6px; margin-bottom: 6px; }
+.dl-browser img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 6px; }
+.dl-copy { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font: 700 11px var(--hand); background: #1c2847; color: #fff; padding: 4px 8px; border-radius: 6px; white-space: nowrap; animation: dl-copy 6s infinite; }
+.dl-cursor { position: absolute; left: 120px; top: 230px; width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 0 4px rgba(79,179,200,.5); animation: dl-cur 6s ease-in-out infinite; }
+.dl-card { position: absolute; right: 18px; top: -80px; width: 240px; display: flex; gap: 10px; padding: 10px; border-radius: 12px; background: rgba(255,255,255,.95); box-shadow: 0 10px 24px rgba(0,0,0,.4); animation: dl-card 6s ease-in-out infinite; }
+.dl-card img { width: 40px; height: 52px; object-fit: cover; border-radius: 6px; }
+.dl-card b { font: 700 12px var(--hand); color: #1c2847; display: block; margin-bottom: 8px; }
+.dl-bar { display: block; width: 160px; height: 6px; border-radius: 3px; background: #e3e8f2; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; width: 0; background: var(--c-cobalt); animation: dl-bar 6s linear infinite; }
+.dl-fly { position: absolute; width: 40px; height: 52px; object-fit: cover; border-radius: 6px; right: 218px; top: 14px; opacity: 0; animation: dl-fly 6s ease-in infinite; }
+.dl-folder { position: absolute; right: 18px; bottom: 14px; width: 250px; padding: 8px 10px 10px; border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; }
+.dl-folder b { font: 700 12px var(--hand); display: block; margin-bottom: 6px; }
+.dl-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.dl-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; }
+.dl-new { animation: dl-new 6s ease-out infinite; }
+@keyframes dl-b { 0%, 8% { transform: translateY(16px); opacity: 0; } 14%, 70% { transform: none; opacity: 1; } 80%, 100% { opacity: 0.35; } }
+@keyframes dl-copy { 0%, 22% { opacity: 0; } 26%, 36% { opacity: 1; } 40%, 100% { opacity: 0; } }
+@keyframes dl-cur { 0%, 10% { left: 170px; top: 240px; } 24% { left: 96px; top: 200px; transform: scale(1); } 28% { transform: scale(0.7); } 32%, 100% { left: 96px; top: 200px; transform: scale(1); } }
+@keyframes dl-card { 0%, 34% { top: -80px; } 42%, 70% { top: 14px; } 78%, 100% { top: -80px; } }
+@keyframes dl-bar { 0%, 42% { width: 0; } 66%, 100% { width: 100%; } }
+@keyframes dl-fly { 0%, 66% { opacity: 0; transform: none; } 68% { opacity: 1; } 84% { opacity: 1; transform: translate(178px, 168px) scale(0.55); } 86%, 100% { opacity: 0; transform: translate(178px, 168px) scale(0.55); } }
+@keyframes dl-new { 0%, 84% { opacity: 0; transform: scale(0.4); } 90%, 96% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@media (max-width: 860px) {
+  .di-boot, .di-desktop2 { min-height: 520px; }
+  .di-icons { position: static; display: flex; flex-wrap: wrap; justify-content: center; padding: 14px 8px 8px; gap: 6px; }
+  .di-iconbtn { width: 66px; }
+  .di-appicon2 { width: 46px; height: 46px; }
+  .di-desktop2 .di-window { position: relative; left: auto; top: auto; right: auto; bottom: auto; margin: 8px; max-height: none; }
+  .di-dl { height: 260px; }
+  .dl-browser { width: 120px; } .dl-card { width: 190px; } .dl-bar { width: 110px; } .dl-folder { width: 200px; }
+}
+.di-shots .di-dl img { max-height: none; }
+.di-shots .di-dl .dl-fly { width: 40px; height: 52px; }
+.di-shots .di-dl .dl-card img { width: 40px; height: 52px; }
+.di-shots .di-dl .dl-browser img { width: 100%; height: auto; aspect-ratio: 3/4; }
+.di-shots .di-dl .dl-grid img { width: 100%; height: auto; aspect-ratio: 3/4; }
