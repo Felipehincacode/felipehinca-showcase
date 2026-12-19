@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
 
 /* Paleta: escritorio casi negro, papel crema, tinta cálida y un menta apagado.
    Cambiar estas variables cambia toda la página. */
@@ -503,3 +503,64 @@
 /* las herramientas de cada barra se cruzan en el mismo lugar: nada brinca */
 .di-chips-stage { display: grid; min-height: 84px; margin-top: 12px; }
 .di-chips-stage > .di-tools-chips { grid-area: 1 / 1; margin: 0 !important; align-content: flex-start; }
+
+/* ================= cuaderno: kraft, tapa azul y lapiceros de colores ================= */
+.di {
+  --kraft: url("/media/tex/kraft.jpg") 0 0 / 420px;
+  --pen-black: #1f1c19;
+  --pen-blue: #2c44a8;
+  --pen-green: #1f7a52;
+  --hl-pink: rgba(255, 92, 190, 0.42);
+  --postit-y: #f7ee7a;
+  --postit-g: #c6f27a;
+  --tape-b: rgba(96, 186, 236, 0.75);
+  --hand: Kalam, "Comic Neue", cursive;
+}
+.paper, .paper::before, .di-face { background: linear-gradient(rgba(252, 244, 228, 0.42), rgba(252, 244, 228, 0.42)), var(--kraft), #e9dfcb !important; background-blend-mode: normal !important; }
+.di-cover { background: linear-gradient(90deg, rgba(0,0,0,.28), transparent 46%, rgba(0,0,0,.5) 50%, transparent 54%, rgba(0,0,0,.28)), url("/media/tex/navy.jpg") 0 0 / 320px, #1d2b45 !important; }
+.di-edges { background: #d9ccb2; box-shadow: 2px 3px 0 #cdbfa3, 4px 5px 0 #c3b497, 6px 7px 0 #b6a789, -2px 3px 0 #cdbfa3, -4px 5px 0 #c3b497, -6px 7px 0 #b6a789; }
+.di-ribbon { background: linear-gradient(90deg, #1f3a9e, #3b5fd6 50%, #1f3a9e) !important; }
+
+/* tinta */
+.di-pagetext, .di-msheet .di-pagetext { color: var(--pen-black); }
+.di-pagetext .di-kicker, .di-pagetext .di-running { font-family: var(--hand); font-weight: 400; letter-spacing: 0.04em; text-transform: none; font-size: 17px; color: var(--pen-green); }
+.di-pagetext .di-running { font-size: 13px; color: #7a6f5c; }
+.di-pagetext h2 { position: relative; font: 700 clamp(36px, 3.8vw, 54px)/1.02 var(--hand); letter-spacing: -0.01em; color: var(--pen-black); text-shadow: none; width: fit-content; }
+.di-uline { position: absolute; left: -4px; right: -10px; bottom: -10px; width: calc(100% + 14px); height: 12px; color: var(--pen-green); }
+.di-lead { font: 400 clamp(19px, 1.6vw, 23px)/1.4 var(--hand) !important; color: var(--pen-black) !important; text-shadow: none !important; }
+.di-body { font-size: 15.5px !important; line-height: 1.6; color: #3d362d !important; }
+.di-hl { background: linear-gradient(100deg, transparent 2%, var(--hl-pink) 4%, var(--hl-pink) 96%, transparent 98%); color: inherit; padding: 0 3px; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* post-it con cinta */
+.di-postit { position: relative; align-self: flex-start; margin-top: 10px; max-width: 250px; padding: 14px 16px 16px; font: 400 18px/1.15 var(--hand); color: var(--pen-black); background: var(--postit-y); box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.45); transform: rotate(-2deg); }
+.di-postit.p1 { background: var(--postit-g); transform: rotate(1.5deg); }
+.di-postit.p2 { transform: rotate(2.5deg); }
+.di-tape-mini { position: absolute; top: -9px; left: 50%; width: 58px; height: 18px; margin-left: -29px; background: var(--tape-b); transform: rotate(-4deg); }
+
+/* mis dibujos en la margen */
+.di-pagetext { isolation: isolate; }
+.di-doodle { position: absolute; z-index: -1; pointer-events: none; opacity: 0.32; mix-blend-mode: multiply; }
+.di-doodle.d-fish { right: -30px; bottom: -10px; width: 62%; }
+.di-doodle.d-ram { right: -20px; bottom: 10px; width: 66%; }
+.di-doodle.d-wave { right: -40px; bottom: -30px; width: 58%; }
+
+/* pestañas como banderitas de post-it */
+.di-tabs button { font: 400 17px var(--hand); background: var(--postit-y) !important; color: var(--pen-black); }
+.di-tabs button:nth-child(3n + 2) { background: var(--postit-g) !important; }
+.di-tabs button:nth-child(3n) { background: #a9dcf5 !important; }
+.di-tabs button.on { box-shadow: 0 0 0 2px var(--pen-black), 2px 3px 8px -3px rgba(0, 0, 0, 0.7); }
+
+/* barras dibujadas a lapicero */
+.di-skp .di-skill-top b, .di-skill-top b { font: 400 16px var(--hand); }
+.di-bar-track { background: transparent !important; box-shadow: none !important; border: 2px solid var(--pen-black); border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px; height: 14px !important; }
+.di-bar-fill { background: repeating-linear-gradient(-60deg, var(--pen-blue) 0 1.6px, transparent 1.6px 6px) !important; box-shadow: none !important; }
+.di-skill.on .di-bar-fill { background: repeating-linear-gradient(-60deg, var(--pen-green) 0 2px, transparent 2px 5px) !important; }
+.di-skill.on .di-skill-top b { background: linear-gradient(100deg, transparent 2%, var(--hl-pink) 4%, var(--hl-pink) 96%, transparent 98%); padding: 0 4px; }
+.di-lvl { font-family: var(--hand) !important; color: var(--pen-blue); }
+.di-tools-chips li { font-family: var(--hand); font-size: 15px; background: transparent !important; color: var(--pen-black) !important; border: 1.6px solid var(--pen-black); border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; }
+
+/* portada a juego */
+.di-hero .di-hero-card { background-blend-mode: multiply; }
+.di-essence { font-family: var(--hand) !important; font-weight: 400 !important; color: var(--pen-black) !important; }
+.di-role { font-family: var(--hand); letter-spacing: 0.06em; text-transform: none; font-size: 15px; color: var(--pen-green); }
+@media (max-width: 860px) { .di-pagetext h2 { font-size: 34px; } .di-doodle { opacity: 0.22; } }

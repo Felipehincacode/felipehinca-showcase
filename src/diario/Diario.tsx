@@ -407,17 +407,52 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
   return null;
 }
 
+/* ==así== se resalta con marcador rosado */
+function Ink({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("==").map((part, i) =>
+        i % 2 ? (
+          <mark key={i} className="di-hl">
+            {part}
+          </mark>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
+function Underline() {
+  return (
+    <svg className="di-uline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden>
+      <path d="M2 8 C 60 3, 120 10, 180 6 S 270 4, 298 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Text({ c, n }: { c: (typeof chapters)[number]; n: number }) {
   return (
     <div className="di-pagetext">
+      {c.doodle && <img className={`di-doodle d-${c.doodle}`} src={`${M}/doodle/${c.doodle}.png`} alt="" aria-hidden />}
       <p className="di-running">Diario de creación</p>
       <p className="di-kicker">{c.kicker}</p>
-      <h2>{c.t}</h2>
+      <h2>
+        {c.t}
+        <Underline />
+      </h2>
       {c.body.map((b, k) => (
         <p key={k} className={k === 0 ? "di-lead" : "di-body"}>
-          {b}
+          <Ink text={b} />
         </p>
       ))}
+      {c.note && (
+        <p className={`di-postit p${n % 3}`}>
+          <i className="di-tape-mini" />
+          {c.note}
+        </p>
+      )}
       <span className="di-folio">{n}</span>
     </div>
   );
