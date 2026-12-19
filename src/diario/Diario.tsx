@@ -214,14 +214,18 @@ function ReelCard({ r, open, style }: { r: R; open: (o: Open) => void; style?: o
   );
 }
 
-function Arc({ ks, open, size = 96 }: { ks: string[]; open: (o: Open) => void; size?: number }) {
+// los reels repartidos sobre la hoja, como fotos pegadas sin orden: tamaños y giros distintos
+const slots = [
+  [1, 6, 23, -6], [25, 0, 20, 4], [46, 9, 25, -2], [72, 1, 22, 7],
+  [7, 44, 21, 5], [32, 47, 24, -5], [58, 41, 20, 3], [79, 49, 19, -8],
+];
+function Arc({ ks, open, ratio = 1.3, seed = 0 }: { ks: string[]; open: (o: Open) => void; size?: number; ratio?: number; seed?: number }) {
   const list = ks.map((k) => allReels.find((r) => r.k === k)!).filter(Boolean);
-  const n = list.length;
   return (
-    <div className="di-arc" style={{ height: size * 2.15 }}>
+    <div className="di-scatter" style={{ aspectRatio: ratio }}>
       {list.map((r, i) => {
-        const t = n === 1 ? 0 : i / (n - 1) - 0.5;
-        return <ReelCard key={r.k} r={r} open={open} style={{ width: size, left: `calc(50% + ${t * n * size * 0.62}px - ${size / 2}px)`, top: Math.abs(t) * size * 0.6, rotate: t * 24 }} />;
+        const [x, y, w, rot] = slots[(i + seed) % slots.length];
+        return <ReelCard key={r.k} r={r} open={open} style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, rotate: rot, zIndex: i + 1 }} />;
       })}
     </div>
   );
@@ -230,9 +234,13 @@ function Arc({ ks, open, size = 96 }: { ks: string[]; open: (o: Open) => void; s
 function Palette({ c }: { c: string[][] }) {
   return (
     <div className="di-pal">
-      {c.map(([n, h]) => (
+      {c.map(([n, h], i) => (
         <div key={n}>
-          <i style={{ background: h }} />
+          <svg viewBox="0 0 64 28" className="di-brush" style={{ transform: `rotate(${(i % 3) * 3 - 3}deg)` }}>
+            <path d="M3 15 C 7 6, 21 4, 35 5 S 57 3, 61 9 C 64 14, 59 20, 50 21 S 23 25, 12 23 C 5 22, 1 19, 3 15 Z" fill={h} />
+            <path d="M8 11 C 22 9, 40 9, 56 10 M10 17 C 24 16, 40 17, 54 15" stroke="#fff" strokeOpacity=".22" strokeWidth="1.2" fill="none" />
+            <path d="M3 15 C 7 6, 21 4, 35 5 S 57 3, 61 9 C 64 14, 59 20, 50 21 S 23 25, 12 23 C 5 22, 1 19, 3 15 Z" fill="none" stroke="rgba(0,0,0,.12)" strokeWidth=".8" />
+          </svg>
           <span>{n}</span>
         </div>
       ))}
@@ -378,7 +386,7 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
     case "fullface":
       return (
         <div className="di-col">
-          <Arc ks={fullfaceReels} open={open} size={88} />
+          <Arc ks={fullfaceReels} open={open} ratio={1.25} seed={0} />
           <Tags t={fullfaceTags} />
         </div>
       );
@@ -403,7 +411,7 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
       const b = brands[id];
       return (
         <div className="di-col">
-          <Arc ks={b.reels} open={open} size={90} />
+          <Arc ks={b.reels} open={open} ratio={1.18} seed={id === "celis" ? 3 : 1} />
           <div className="di-brand">
             <Palette c={b.palette} />
             <div>

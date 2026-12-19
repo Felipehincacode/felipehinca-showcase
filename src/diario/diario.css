@@ -431,7 +431,6 @@
   .di-exp-rail { left: 0; right: auto; width: 768px; }
   .di-pagetext h2 { font-size: 36px; }
   .di-spiral { zoom: 0.62; }
-  .di-arc { zoom: 0.62; }
   .di-films { gap: 8px; }
   .di-port button { width: 130px; }
   .di-port-note { font-size: 18px; }
@@ -621,3 +620,18 @@
 .di-gear li { font: 600 13px var(--hand) !important; color: var(--c-navy) !important; background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 .di-brand-voice { font: 600 16px/1.35 var(--hand); color: var(--c-navy); max-width: 26ch; margin-bottom: 6px; }
 .di-brand .di-tags { justify-content: flex-start; }
+
+/* reels repartidos */
+.di-scatter { position: relative; width: 100%; max-width: 540px; }
+.di-scatter .di-arc-card { position: absolute; aspect-ratio: auto; padding: 5px 5px 22px; transform-origin: 50% 50%; }
+.di-scatter .di-arc-card img, .di-scatter .di-arc-card video { position: relative; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 9/16; display: block; object-fit: cover; }
+.di-scatter .di-arc-card video { position: absolute; left: 5px; top: 5px; width: calc(100% - 10px); }
+.di-scatter .di-arc-card span { font-size: 12px; bottom: 3px; }
+/* paletas en pinceladas */
+.di-pal { gap: 4px; flex-wrap: wrap; }
+.di-pal div { gap: 0; }
+.di-brush { width: 58px; height: 26px; display: block; }
+.di-pal span { font: 700 11px var(--hand) !important; color: var(--c-navy); }
+@media (max-width: 860px) { .di-scatter { zoom: 1 !important; } .di-scatter .di-arc-card span { font-size: 10px; } }
+.di-brand { position: relative; z-index: 30; margin-top: 4px; }
+.di-col:has(.di-brand) .di-scatter { max-width: 430px; }
