@@ -716,3 +716,6 @@
   .di-iconbtn span { font-size: 10px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .di-port-note { font-family: var(--hand); font-weight: 700; font-size: 15px; }
 }
+
+/* herramientas entre las barras */
+.di-skp .di-tools-chips { margin: 0 !important; padding: 8px 0 4px !important; min-height: 0 !important; overflow: hidden; }

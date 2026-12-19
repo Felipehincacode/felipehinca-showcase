@@ -271,6 +271,7 @@ function SaraEp({ i, t, id, open }: { i: number; t: string; id: string; open: (o
 function SkillsPage() {
   const [on, setOn] = useState(0);
   const [touched, setTouched] = useState(false);
+  const dwell = useRef<ReturnType<typeof setTimeout>>();
   useEffect(() => {
     if (touched) return;
     const t = setInterval(() => setOn((i) => (i + 1) % skills.length), 3500);
@@ -281,11 +282,15 @@ function SkillsPage() {
     if (i !== on) play(sound);
     setOn(i);
   };
-  const s = skills[on];
+  // al pasar el mouse espera un instante: así las filas no brincan mientras el cursor cruza
+  const hover = (i: number) => {
+    clearTimeout(dwell.current);
+    dwell.current = setTimeout(() => pick(i, "tick"), 220);
+  };
   return (
-    <div className="di-skp">
+    <div className="di-skp" onPointerLeave={() => clearTimeout(dwell.current)}>
       {skills.map((x, i) => (
-        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onPointerEnter={(e) => e.pointerType === "mouse" && pick(i, "tick")} onClick={() => pick(i, "select")}>
+        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onPointerEnter={(e) => e.pointerType === "mouse" && hover(i)} onClick={() => (clearTimeout(dwell.current), pick(i, "select"))}>
           <i className="di-vf" />
           <div className="di-skill-top">
             <b>{x.n}</b>
@@ -294,19 +299,19 @@ function SkillsPage() {
             </div>
             <span className="di-lvl">{x.v}</span>
           </div>
+          <AnimatePresence initial={false}>
+            {i === on && (
+              <motion.ul className="di-tools-chips" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease }}>
+                {x.tools.map((t, k) => (
+                  <motion.li key={t} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 + 0.04 * k, duration: 0.22 }}>
+                    {t}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            )}
+          </AnimatePresence>
         </div>
       ))}
-      <div className="di-chips-stage">
-        <AnimatePresence initial={false}>
-          <motion.ul key={s.n} className="di-tools-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
-            {s.tools.map((t, k) => (
-              <motion.li key={t} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.04 * k, duration: 0.25 }}>
-                {t}
-              </motion.li>
-            ))}
-          </motion.ul>
-        </AnimatePresence>
-      </div>
     </div>
   );
 }
