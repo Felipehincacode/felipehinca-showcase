@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
 
 /* Paleta: escritorio casi negro, papel crema, tinta cálida y un menta apagado.
    Cambiar estas variables cambia toda la página. */
@@ -564,3 +564,60 @@
 .di-essence { font-family: var(--hand) !important; font-weight: 400 !important; color: var(--pen-black) !important; }
 .di-role { font-family: var(--hand); letter-spacing: 0.06em; text-transform: none; font-size: 15px; color: var(--pen-green); }
 @media (max-width: 860px) { .di-pagetext h2 { font-size: 34px; } .di-doodle { opacity: 0.22; } }
+
+/* ================= ajuste: papel claro, Nunito y paleta fría de 3 tonos ================= */
+.di {
+  --c-navy: #1c2847;
+  --c-cobalt: #2f5bd3;
+  --c-aqua: #4fb3c8;
+  --pen-black: var(--c-navy);
+  --pen-green: var(--c-cobalt);
+  --pen-blue: var(--c-cobalt);
+  --hl-pink: rgba(79, 179, 200, 0.34);
+  --postit-y: #dcefff;
+  --postit-g: #d5f2ec;
+  --tape-b: rgba(47, 91, 211, 0.28);
+  --acc: #4fb3c8;
+  --acc-ink: #2f5bd3;
+  --hand: Nunito, system-ui, sans-serif;
+}
+.paper, .paper::before, .di-face { background: linear-gradient(rgba(255, 252, 245, 0.66), rgba(255, 252, 245, 0.66)), var(--kraft), #efe7d7 !important; }
+.di-pagetext h2 { font: 800 clamp(34px, 3.6vw, 52px)/1.04 var(--hand) !important; letter-spacing: -0.02em !important; }
+.di-lead { font: 600 clamp(18px, 1.5vw, 21px)/1.45 var(--hand) !important; }
+.di-body { font-family: var(--hand); font-size: 16px !important; color: #3b4256 !important; }
+.di-pagetext .di-kicker { font: 700 13px var(--hand) !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; }
+.di-postit { font: 600 16px/1.3 var(--hand); }
+.di-postit.p2 { background: #fff; }
+.di-essence { font-weight: 600 !important; }
+.di-role { font: 700 13px var(--hand) !important; letter-spacing: 0.14em !important; text-transform: uppercase; }
+.di-tabs button { font: 700 14px var(--hand) !important; background: #fff !important; }
+.di-tabs button:nth-child(3n + 2) { background: var(--postit-y) !important; }
+.di-tabs button:nth-child(3n) { background: var(--postit-g) !important; }
+.di-tabs button.on { background: var(--c-cobalt) !important; color: #fff; box-shadow: 2px 3px 8px -3px rgba(0, 0, 0, 0.7) !important; }
+.di-skp .di-skill-top b, .di-skill-top b { font: 700 15px var(--hand) !important; color: var(--c-navy); }
+.di-tools-chips li { font: 600 14px var(--hand) !important; }
+.di-hero h1, .di-hero-caption .di-write:first-child { color: var(--c-navy); }
+
+/* tarjetas: blancas y pegadas al papel con cinta */
+.di-films button, .di-port button, .di-arc-card, .di-ep, .di-pin, .di-note, .di-hero-photo, .di-sp {
+  background: #fff !important; box-shadow: 0 1px 1px rgba(28, 40, 71, 0.18), 0 4px 8px -4px rgba(28, 40, 71, 0.28) !important;
+}
+.di-films button, .di-port button, .di-arc-card, .di-ep { position: relative; }
+.di-films button::after, .di-port button::after, .di-arc-card::after, .di-ep::after {
+  content: ""; position: absolute; top: -8px; left: 50%; width: 46%; height: 16px; margin-left: -23%; z-index: 3;
+  background: var(--tape-b); transform: rotate(-3deg); pointer-events: none;
+}
+.di-ep { padding: 5px 5px 22px !important; }
+.di-ep b { color: var(--c-cobalt); text-shadow: none; font: 800 22px var(--hand); top: auto; bottom: 2px; left: 8px; }
+.di-ep span { color: var(--c-navy); bottom: 6px; left: auto; right: 8px; text-align: right; }
+.di-arc-card span, .di-films span { font-family: var(--hand) !important; font-weight: 700; color: var(--c-navy); }
+.di-note { color: var(--c-navy); }
+.di-note.n0 { background: #fff !important; } .di-note.n1 { background: var(--postit-y) !important; } .di-note.n2 { background: var(--postit-g) !important; } .di-note.n3 { background: #fff !important; }
+.di-note b, .di-note span { font-family: var(--hand) !important; }
+
+/* #estilo por cliente */
+.di-tags { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 0; padding: 0; }
+.di-tags li { font: 700 14px var(--hand); color: var(--c-cobalt); background: rgba(79, 179, 200, 0.16); padding: 3px 10px; border-radius: 99px; }
+.di-gear li { font: 600 13px var(--hand) !important; color: var(--c-navy) !important; background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.di-brand-voice { font: 600 16px/1.35 var(--hand); color: var(--c-navy); max-width: 26ch; margin-bottom: 6px; }
+.di-brand .di-tags { justify-content: flex-start; }

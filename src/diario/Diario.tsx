@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence, useInView } from "framer-motion";
-import { M, hero, links, pins, skills, chapters, igCount, igPosts, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
+import { M, hero, links, pins, skills, chapters, igCount, igPosts, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels, fullfaceTags, saraTags } from "./data";
 import { Lamp, Camera, Cup, Pencil, Clip, FilmStrip, Sd } from "./objects";
 import { play, soundOn, setSound } from "./sound";
 import "./diario.css";
@@ -303,6 +303,16 @@ function SkillsPage() {
   );
 }
 
+function Tags({ t }: { t: string[] }) {
+  return (
+    <ul className="di-tags">
+      {t.map((x) => (
+        <li key={x}>#{x}</li>
+      ))}
+    </ul>
+  );
+}
+
 function Media({ id, open }: { id: string; open: (o: Open) => void }) {
   switch (id) {
     case "quien":
@@ -369,7 +379,7 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
       return (
         <div className="di-col">
           <Arc ks={fullfaceReels} open={open} size={88} />
-          <Hand className="di-side">testimoniales, educativos y formatos juego · toca uno</Hand>
+          <Tags t={fullfaceTags} />
         </div>
       );
     case "sara":
@@ -380,9 +390,10 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
               <SaraEp key={id} i={i} t={t} id={id} open={open} />
             ))}
           </div>
+          <Tags t={saraTags} />
           <ul className="di-gear">
             {saraGear.map((g) => (
-              <li key={g}>#{g.replace(/\s/g, "")}</li>
+              <li key={g}>{g}</li>
             ))}
           </ul>
         </div>
@@ -396,8 +407,8 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
           <div className="di-brand">
             <Palette c={b.palette} />
             <div>
-              <p className="di-hand">{b.voice}</p>
-              <p className="di-hand di-brand-note">{b.note}</p>
+              <p className="di-brand-voice">{b.voice}</p>
+              <Tags t={b.tags} />
             </div>
           </div>
         </div>

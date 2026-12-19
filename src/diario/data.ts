@@ -96,17 +96,21 @@ export const more = [
 ];
 export const retitle: Record<string, string> = { r16: "Protector solar", fffeed7: "Por qué aparecen" };
 
+export const fullfaceTags = ["ConfianzaPrimero", "EmbudoClaro", "FormatosQueSeQuedan", "TestimonioReal"];
+export const saraTags = ["CienciaQueEmociona", "NeoWeb", "CuriosidadDeDoctora"];
 export const fullfaceReels = ["ffojeras", "fft5", "ff1", "fft9", "ff9", "fft3", "fffeed7"];
 
 export const brands = {
   amare: {
     voice: "Humor elegante, identificación y doctores a cámara.",
+    tags: ["HistoriaDeAmor", "HumorElegante", "PersonajesConVoz", "CercaníaQueVende"],
     note: "0 → 429 mil reproducciones en 6 meses",
     palette: [["Crema", "#FBF8F4"], ["Nude", "#EDE3D8"], ["Almendra", "#D9C3A9"], ["Dorado", "#9A7D47"], ["Chocolate", "#5D4225"]],
     reels: ["amnacimiento", "amcontra", "ampersona", "hidrafacial", "diciembre", "amtestimonio"],
   },
   celis: {
     voice: "Delicadeza, ciencia y cercanía. Luz natural y tonos claros.",
+    tags: ["SobriaPeroMagnética", "Microanimación", "ArmoníaConstante", "VozLimpia"],
     note: "sobria, pulida y aun así llamativa",
     palette: [["Crema", "#F3ECE2"], ["Durazno", "#E9BFA3"], ["Arena", "#BEAC9C"], ["Camel", "#AF9B82"], ["Tinta", "#151515"]],
     reels: ["manifiesto", "testimonio", "r16", "r14", "ciclos", "pielsinfiltros"],
