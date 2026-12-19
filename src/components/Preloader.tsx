@@ -98,11 +98,30 @@ const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   
   // Inicializar Vanta cuando el componente se monte
   useEffect(() => {
-    const timer = setTimeout(() => {
-      initVantaHalo();
-    }, 100); // Pequeño delay para asegurar que el DOM esté listo
-    
-    return () => clearTimeout(timer);
+    // three.js, Vanta y las fuentes de esta versión solo se cargan aquí (/v1), no en la página principal
+    const add = (src: string) =>
+      new Promise<void>((res) => {
+        if (document.querySelector(`script[src="${src}"]`)) return res();
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = () => res();
+        s.onerror = () => res();
+        document.head.appendChild(s);
+      });
+    if (!document.getElementById("v1-fonts")) {
+      const l = document.createElement("link");
+      l.id = "v1-fonts";
+      l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&family=Courier+Prime:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap";
+      document.head.appendChild(l);
+    }
+    let alive = true;
+    add("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js")
+      .then(() => add("https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.halo.min.js"))
+      .then(() => alive && initVantaHalo());
+    return () => {
+      alive = false;
+    };
   }, []);
   
   const texts = [

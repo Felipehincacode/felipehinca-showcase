@@ -25,6 +25,8 @@
   overflow-x: clip;
 }
 .di * { box-sizing: border-box; }
+/* la versión vieja anima todo con transition en "*": aquí no, framer-motion ya mueve las cosas */
+.di, .di * { transition: none; }
 .di h1, .di h2, .di h3, .di h4, .di p { margin: 0; }
 .di a { color: inherit; text-decoration: none; }
 .di img { display: block; max-width: 100%; }
@@ -74,7 +76,7 @@
 /* ---------- cabecera ---------- */
 .di-top { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 26px; pointer-events: none; }
 .di-top > * { pointer-events: auto; }
-.di-sound { display: flex; align-items: center; gap: 6px; border: 0; background: rgba(16, 14, 12, 0.55); color: var(--cream); padding: 6px 12px 6px 10px; border-radius: 99px; cursor: pointer; backdrop-filter: blur(4px); }
+.di .di-sound { display: flex; align-items: center; gap: 6px; border: 0; background: rgba(16, 14, 12, 0.55); color: var(--cream); padding: 6px 12px 6px 10px; border-radius: 99px; cursor: pointer; backdrop-filter: blur(4px); }
 .di-sound svg { width: 18px; height: 18px; }
 .di-sound span { font-size: 18px; }
 .di-sound:not(.on) { opacity: 0.6; }
@@ -485,3 +487,15 @@
 .di-tl button.on { color: var(--cream); }
 .di-tl button.on i { background: var(--acc); box-shadow: 0 0 0 5px rgba(159, 214, 194, 0.25), 0 0 16px var(--acc); transform: scale(1.25); }
 @media (max-width: 860px) { .di-tl { display: none; } .di-skp .di-skill-top { grid-template-columns: 1fr 30px; } }
+
+/* ---------- celular y pantallas táctiles: lo mismo, mucho más liviano ---------- */
+@media (max-width: 860px), (pointer: coarse) {
+  .di { --tex: none; --blot: none; --fiber: none; }
+  .paper::before { filter: none; inset: 0; }
+  .ob { display: none; }
+  .di-wood { inset: 0; transform: none !important; }
+  .di-lamp { display: none; }
+  .di .di-sound, .di-modal { backdrop-filter: none; }
+  .di-pin { box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5); }
+  .di-cork { background: #b98c5c; }
+}

@@ -814,11 +814,21 @@ function SoundToggle() {
 }
 
 export default function Diario() {
-  const first = useRef(!sessionStorage.getItem("di-intro"));
+  // en celular no hay bajada de cámara: entra directo a la hoja
+  const first = useRef(!sessionStorage.getItem("di-intro") && !matchMedia("(max-width: 860px)").matches);
   const [far, setFar] = useState(first.current);
   const [skip, setSkip] = useState(false);
   const [open, setOpen] = useState<Open | null>(null);
   const mobile = useMobile();
+  // el CSS viejo pone scroll suave en toda la página; aquí estorba a los saltos de hoja
+  useEffect(() => {
+    const h = document.documentElement;
+    const prev = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    return () => {
+      h.style.scrollBehavior = prev;
+    };
+  }, []);
 
   // la cámara arranca alta sobre el escritorio y baja hasta la hoja
   useEffect(() => {

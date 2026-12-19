@@ -3,11 +3,12 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
-import Index from "./pages/Index";
-import ZoomOut from "./zoom/ZoomOut";
-import Diario from "./diario/Diario";
+// cada versión carga su propio código y estilos, así no se pisan entre ellas
+const Index = lazy(() => import("./pages/Index"));
+const ZoomOut = lazy(() => import("./zoom/ZoomOut"));
+const Diario = lazy(() => import("./diario/Diario"));
 import NotFound from "./pages/NotFound";
 import Preloader from "./components/Preloader";
 
@@ -31,12 +32,14 @@ const App = () => {
             {isLoading ? (
               <Preloader key="preloader" onComplete={handlePreloaderComplete} />
             ) : (
+              <Suspense fallback={<div style={{ minHeight: "100vh", background: "#100e0c" }} />}>
               <Routes key="content">
                 <Route path="/" element={<Diario />} />
                 <Route path="/zoom" element={<ZoomOut />} />
                 <Route path="/v1" element={<Index />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
+              </Suspense>
             )}
           </AnimatePresence>
         </BrowserRouter>
