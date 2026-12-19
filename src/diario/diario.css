@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Nunito:wght@400;600;700;800;900&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Nunito:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@300;400;500&family=VT323&display=swap");
 
 /* Paleta: escritorio casi negro, papel crema, tinta cálida y un menta apagado.
    Cambiar estas variables cambia toda la página. */
@@ -724,6 +724,6 @@
 .di-intro { position: fixed; inset: 0; z-index: 200; background: transparent; pointer-events: auto; }
 .di-intro-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
 .di-intro-ko { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 50% 50%; }
-.di-intro-word { font-family: Nunito, sans-serif; font-weight: 900; font-size: min(21vw, 36vh); letter-spacing: -0.045em; }
+.di-intro-word { font-family: Nunito, sans-serif; font-weight: 800; font-size: 12.5vw; letter-spacing: -0.035em; }
 .di-intro-skip { position: absolute; right: 22px; bottom: 18px; color: rgba(255,255,255,0.55); font-size: 18px; pointer-events: none; }
-@media (max-aspect-ratio: 1/1) { .di-intro-word { font-size: 23.5vw; } }
+@media (max-aspect-ratio: 1/1) { .di-intro-word { font-size: 25vw; } }

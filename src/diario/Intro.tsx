@@ -86,7 +86,7 @@ export default function Intro({ onReveal, onDone }: { onReveal: () => void; onDo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const words = ["PIPE TE", "CUENTA"];
+  const words = portrait.current ? ["pipe te", "cuenta"] : ["pipe te cuenta"];
   const title = ph === "title" || ph === "fly";
 
   return (
