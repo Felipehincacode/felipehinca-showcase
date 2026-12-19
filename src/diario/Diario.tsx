@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, useSpring, MotionValue, AnimatePresence, useInView } from "framer-motion";
-import { M, hero, links, pins, skills, chapters, igCount, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
+import { M, hero, links, pins, skills, chapters, igCount, igPosts, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels } from "./data";
 import { Lamp, Camera, Cup, Pencil, Clip, FilmStrip, Sd } from "./objects";
 import { play, soundOn, setSound } from "./sound";
 import "./diario.css";
@@ -113,7 +113,7 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
     <section className="di-hero" id="inicio">
       <motion.div
         className="di-world"
-        initial={{ scale: 0.34, rotate: -6, y: 40 }}
+        initial={far ? { scale: 0.34, rotate: -6, y: 40 } : false}
         animate={far ? { scale: 0.34, rotate: -6, y: 40 } : { scale: 1, rotate: 0, y: 0 }}
         transition={{ duration: skip ? 0.6 : 3, ease }}
         onAnimationComplete={() => !far && !skip && play("shutter")}
@@ -179,7 +179,7 @@ function Spiral() {
         return (
           <motion.a
             key={idx}
-            href="https://instagram.com/felipe.hinca"
+            href={`https://www.instagram.com/p/${igPosts[idx]}/`}
             target="_blank"
             rel="noreferrer"
             className="di-sp"
@@ -277,7 +277,7 @@ function SkillsPage() {
   return (
     <div className="di-skp">
       {skills.map((x, i) => (
-        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onMouseEnter={() => pick(i, "tick")} onClick={() => pick(i, "select")}>
+        <div key={x.n} className={`di-skill ${i === on ? "on" : ""}`} onPointerEnter={(e) => e.pointerType === "mouse" && pick(i, "tick")} onClick={() => pick(i, "select")}>
           <i className="di-vf" />
           <div className="di-skill-top">
             <b>{x.n}</b>
@@ -288,15 +288,17 @@ function SkillsPage() {
           </div>
         </div>
       ))}
-      <AnimatePresence initial={false}>
-        <motion.ul key={s.n} className="di-tools-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          {s.tools.map((t, k) => (
-            <motion.li key={t} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 * k, type: "spring", stiffness: 300, damping: 20 }}>
-              {t}
-            </motion.li>
-          ))}
-        </motion.ul>
-      </AnimatePresence>
+      <div className="di-chips-stage">
+        <AnimatePresence initial={false}>
+          <motion.ul key={s.n} className="di-tools-chips" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+            {s.tools.map((t, k) => (
+              <motion.li key={t} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.04 * k, duration: 0.25 }}>
+                {t}
+              </motion.li>
+            ))}
+          </motion.ul>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

@@ -66,6 +66,8 @@ export const chapters: Chapter[] = [
   { id: "celis", tab: "Celis", kicker: "Hoy", t: "Dra. Mariana Celis", body: ["Un gran reto: quiere una imagen muy pulida.", "En redes tan saturadas, ser sobrio y aun así llamar la atención lo abordo desde las microanimaciones y el microfeedback: armonía constante y una voz muy limpia."] },
 ];
 
+// post de cada foto, en el mismo orden que /media/ig/t/00.jpg … 42.jpg
+export const igPosts = ["C6_rxqPs4ln", "Crx_Mg-O38V", "CmGAB6SsPX5", "DGUg_YlOolF", "Cqd5VhapYPR", "DGpRlNmunyT", "Cc0tei-p7K3", "Ckcxg3lOMss", "Dg_CrSen01M", "CbHKPU6AmAP", "C3lxh-bMlfg", "DG7NViNueiJ", "DGpTcjvORtS", "Cu0U-4pMdxy", "CcyjviilqzA", "C6b_WvYOAST", "CkQ6l73rrAX", "C5MTv5mOIG-", "Cscj0M6L4ZD", "DGdFP-9OtCz", "DJ-OoGlungV", "C-BzWBBsZB0", "C4_PwfIJEGf", "DdpcVIGjluz", "DJK7pH9OTpL", "C-orxKysZDr", "C3iTvMAMHyZ", "Cqd7f5fJ6gg", "Cq1dZ7BL6R2", "Ckz-NxIuTqu", "C_OmBFPpNBZ", "CdfLk9gg4IP", "Ckz_qqSuz5N", "DGpOa_COPm5", "CYmani3Font", "C5Pj_qAM4ac", "C9y75GWuXVs", "C5XkN4aMTX9", "Co8jTpSMQIh", "CP83lOhtOOz", "BsRmSxinW2z", "BnX2gyogMxa", "BB1MqgJIqjS"];
 export const igCount = 43; // fotos en /media/ig/t/00.jpg (la más nueva) … 42.jpg (la primera)
 
 export const portfolios = [
