@@ -355,7 +355,7 @@ function Media({ id, open }: { id: string; open: (o: Open) => void }) {
         <div className="di-port">
           {portfolios.map((p, i) => (
             <div key={p.t} className={`di-port-item p${i}`}>
-              <p className="di-hand di-port-note">{i ? "¿o mi fotografía de producto?" : "clic aquí para ver mis eventos y retratos"}</p>
+              <p className="di-hand di-port-note">{i ? "¿o mi fotografía de producto?" : "toca aquí para ver mis eventos y retratos"}</p>
               <Arrow flip={!!i} />
               <motion.button whileHover={{ y: -8, rotate: 0, scale: 1.04 }} style={{ rotate: i ? 4 : -4 }} onClick={() => open({ kind: "frame", src: p.url, t: p.t, ratio: "doc" })}>
                 <img src={`${M}/${p.img}`} alt="" />

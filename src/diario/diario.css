@@ -704,3 +704,15 @@
 .di-shots .di-dl .dl-card img { width: 40px; height: 52px; }
 .di-shots .di-dl .dl-browser img { width: 100%; height: auto; aspect-ratio: 3/4; }
 .di-shots .di-dl .dl-grid img { width: 100%; height: auto; aspect-ratio: 3/4; }
+
+/* ================= ajustes de celular ================= */
+.di-card-back b { font-family: var(--hand) !important; font-weight: 800 !important; }
+.di-card-back span { font-family: var(--hand) !important; font-weight: 600 !important; }
+@media (max-width: 860px) {
+  .di-top { top: auto; bottom: 0; justify-content: flex-end; padding: 12px; }
+  .di .di-sound { padding: 9px; background: rgba(16, 14, 12, 0.6); }
+  .di .di-sound span { display: none; }
+  .di-hero h1 { font-size: 34px; white-space: nowrap; }
+  .di-iconbtn span { font-size: 10px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .di-port-note { font-family: var(--hand); font-weight: 700; font-size: 15px; }
+}
