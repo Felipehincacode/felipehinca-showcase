@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent, useMotionValue, u
 import { M, hero, links, pins, skills, chapters, igCount, igPosts, portfolios, sara, saraGear, brands, systems, reels, ff, films, more, retitle, fullfaceReels, fullfaceTags, saraTags } from "./data";
 import { Lamp, Camera, Cup, Pencil, Clip, FilmStrip, Sd } from "./objects";
 import { play, soundOn, setSound } from "./sound";
+import Intro from "./Intro";
 import "./diario.css";
 
 type R = { k: string; t: string; g: string; c: string; p: string; d?: string };
@@ -107,7 +108,7 @@ function Obj({ z, className, children }: { z: number; className: string; childre
   );
 }
 
-function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip: boolean }) {
+function Hero({ open, far, skip, shown, slow }: { open: (o: Open) => void; far: boolean; skip: boolean; shown: boolean; slow: boolean }) {
   const { scrollY } = useScroll();
   return (
     <section className="di-hero" id="inicio">
@@ -137,9 +138,9 @@ function Hero({ open, far, skip }: { open: (o: Open) => void; far: boolean; skip
           <article className="di-hero-card paper">
             <button className="di-hero-photo" onClick={() => (play("photo"), open({ kind: "img", src: `${M}/p/felipe.png`, t: hero.name, text: hero.essence }))} aria-label="Ver foto">
               <img src={`${M}/p/felipe.png`} alt="Felipe Hincapié" />
-              <span className="di-hero-caption">
-                <Hand delay={far ? 3.2 : 0.3}>Hola, soy</Hand>
-                <Hand as="h1" delay={far ? 3.6 : 0.7}>{hero.name}</Hand>
+              <span className="di-hero-caption" key={String(shown)}>
+                <Hand delay={slow ? 2.4 : 0.3}>Hola, soy</Hand>
+                <Hand as="h1" delay={slow ? 2.8 : 0.7}>{hero.name}</Hand>
               </span>
             </button>
             <div className="di-hero-text">
@@ -963,10 +964,12 @@ function SoundToggle() {
 }
 
 export default function Diario() {
-  // en celular no hay bajada de cámara: entra directo a la hoja
-  const first = useRef(!sessionStorage.getItem("di-intro") && !matchMedia("(max-width: 860px)").matches);
-  const [far, setFar] = useState(first.current);
+  // primera visita de la sesión: montaje de entrada; en escritorio además la cámara baja al escritorio
+  const first = useRef(!sessionStorage.getItem("di-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [intro, setIntro] = useState(first.current);
+  const [far, setFar] = useState(first.current && !matchMedia("(max-width: 860px)").matches);
   const [skip, setSkip] = useState(false);
+  const [shown, setShown] = useState(!first.current);
   const [open, setOpen] = useState<Open | null>(null);
   const mobile = useMobile();
   // el CSS viejo pone scroll suave en toda la página; aquí estorba a los saltos de hoja
@@ -979,7 +982,6 @@ export default function Diario() {
     };
   }, []);
 
-  // la cámara arranca alta sobre el escritorio y baja hasta la hoja
   useEffect(() => {
     if (!first.current) return;
     sessionStorage.setItem("di-intro", "1");
@@ -987,25 +989,26 @@ export default function Diario() {
     scrollTo(0, 0);
     const h = document.documentElement;
     h.style.overflow = "hidden";
-    const t = setTimeout(() => setFar(false), 700);
-    const u = setTimeout(() => (h.style.overflow = ""), 3500);
-    const s = () => {
-      setSkip(true);
-      setFar(false);
-      h.style.overflow = "";
-    };
-    addEventListener("wheel", s, { once: true });
-    addEventListener("touchstart", s, { once: true });
-    addEventListener("keydown", s, { once: true });
     return () => {
-      clearTimeout(t);
-      clearTimeout(u);
-      removeEventListener("wheel", s);
-      removeEventListener("touchstart", s);
-      removeEventListener("keydown", s);
       h.style.overflow = "";
     };
   }, []);
+
+  const introDone = (skipped: boolean) => {
+    setIntro(false);
+    document.documentElement.style.overflow = "";
+    if (skipped) {
+      setShown(true);
+      setSkip(true);
+      setFar(false);
+      return;
+    }
+    // si bajan mientras la cámara aún se acerca, que llegue de una
+    const s = () => setSkip(true);
+    addEventListener("wheel", s, { once: true });
+    addEventListener("touchstart", s, { once: true });
+    setTimeout(() => (removeEventListener("wheel", s), removeEventListener("touchstart", s)), 2600);
+  };
 
   return (
     <div className="di">
@@ -1020,12 +1023,13 @@ export default function Diario() {
         <span />
         <SoundToggle />
       </header>
-      <Hero open={setOpen} far={far} skip={skip} />
+      <Hero open={setOpen} far={far} skip={skip} shown={shown} slow={first.current && !mobile && !skip} />
       {mobile ? <Pages open={setOpen} /> : <Book open={setOpen} />}
       <Tools open={setOpen} />
       <Outro />
       <footer className="di-foot di-hand">hecho a mano (y con Claude) · Medellín {new Date().getFullYear()}</footer>
       <Modal o={open} close={() => setOpen(null)} />
+      {intro && <Intro onReveal={() => (setShown(true), setFar(false))} onDone={introDone} />}
     </div>
   );
 }
